@@ -84,4 +84,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://iraqrahomi.github.io/pages/start.html</loc>
+  </url>
+  <url>
+    <loc>https://iraqrahomi.github.io/pages/article-owasp.html</loc>
+  </url>
+  <url>
+    <loc>https://iraqrahomi.github.io/pages/article-burp.html</loc>
+  </url>
+  <url>
+    <loc>https://iraqrahomi.github.io/pages/article-sqli.html</loc>
+  </url>
+  <url>
+    <loc>https://iraqrahomi.github.io/pages/article-kali.html</loc>
+  </url>
+  <url>
+    <loc>https://iraqrahomi.github.io/pages/article-ad.html</loc>
+  </url>
 </urlset>

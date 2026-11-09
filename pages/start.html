@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="مسار CyberAr للمبتدئين في الشبكات وسطر أوامر Linux وأساسيات أمن الويب.">
+  <link rel="canonical" href="https://iraqrahomi.github.io/pages/start.html">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <title>مسار المبتدئ | CyberAr</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/learning.css">
+</head>
+<body class="learning-page">
+  <header class="learning-header">
+    <a href="../index.html" class="learning-brand" dir="ltr">CyberAr</a>
+    <nav aria-label="التنقل">
+      <a href="../index.html#paths">المسارات</a>
+      <a href="blog.html">المقالات</a>
+    </nav>
+  </header>
+  <main>
+    <section class="learning-hero" aria-labelledby="learning-title">
+      <div class="learning-wrap">
+        <p class="learning-kicker">مسار المبتدئ · ثلاث وحدات عملية</p>
+        <h1 id="learning-title">أساسيات الأمن السيبراني</h1>
+        <p>افهم كيف يصل طلبك إلى الموقع، تعامل مع الملفات في سطر الأوامر، ثم تعرّف على حدود الصلاحيات في تطبيقات الويب.</p>
+        <a class="learning-cta" href="#networks">ابدأ بالوحدة الأولى</a>
+      </div>
+    </section>
+    <div class="learning-wrap learning-content">
+      <p><strong>المتطلبات</strong> متصفح وطرفية Linux للوحدة الثانية. استخدم جهازك أو مختبرًا تملك إذنًا لاستخدامه.</p>
+      <ol class="learning-units">
+        <li id="networks">
+          <h2>كيف يصل المتصفح إلى الموقع؟</h2>
+          <p>يترجم DNS اسم النطاق إلى عنوان يمكن الاتصال به. بعد إنشاء الاتصال يستخدم المتصفح HTTP لطلب المورد، ويحمي HTTPS الاتصال بالتشفير.</p>
+          <p><strong>التمرين</strong> نفّذ <code dir="ltr">nslookup example.com</code>، ثم افتح الموقع وافحص أول طلب من تبويب الشبكة في أدوات المطوّر.</p>
+          <p><strong>تحقق من فهمك</strong> حدّد عنوانًا أعاده DNS، ثم حدّد رمز حالة HTTP في المتصفح واشرح الفرق بينهما.</p>
+          <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work">مرجع الشبكات على MDN</a>
+        </li>
+        <li id="linux">
+          <h2>الملفات في سطر أوامر Linux</h2>
+          <p>استخدم <code dir="ltr">pwd</code> لمعرفة المجلد الحالي و<code dir="ltr">ls</code> لعرض محتوياته و<code dir="ltr">cd</code> للتنقّل.</p>
+          <p><strong>التمرين</strong> أنشئ مجلدًا باسم <code dir="ltr">cyberar-lab</code> باستخدام <code dir="ltr">mkdir</code>، ثم ادخل إليه واعرض مساره.</p>
+          <p><strong>تحقق من فهمك</strong> يجب أن ينتهي المسار الذي يعرضه <code dir="ltr">pwd</code> باسم المجلد الجديد.</p>
+          <a href="commands.html">دليل أوامر Linux على CyberAr</a>
+        </li>
+        <li id="web-security">
+          <h2>أمن الويب والتحكم في الوصول</h2>
+          <p>المصادقة تتحقق من هويتك، والتحكم في الوصول يحدّد ما يمكنك قراءته أو تغييره بعد ذلك.</p>
+          <p><strong>التمرين</strong> في سيناريو مختبر، يمتلك مستخدمان حسابين منفصلين. ارسم جدولًا يوضح من يحق له قراءة أو تعديل بيانات كل حساب.</p>
+          <p><strong>تحقق من فهمك</strong> اشرح لماذا يجب أن يرفض الخادم طلب قراءة بيانات الحساب الآخر حتى لو كان مقدم الطلب قد سجّل الدخول.</p>
+          <a href="article-owasp.html">مقدمة CyberAr إلى OWASP Top 10:2021</a>
+        </li>
+      </ol>
+    </div>
+  </main>
+</body>
+</html>

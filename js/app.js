@@ -14,7 +14,8 @@ async function renderTools() {
   const grid = document.getElementById('toolsGrid');
   if (!grid) return;
   try {
-    const db = await fetch('../data/database.json').catch(() => fetch('data/database.json'));
+    const db = await fetch('/data/database.json');
+    if (!db.ok) throw new Error('Could not load database');
     const data = await db.json();
     const all = [];
     for (const cat in data.tools) {
@@ -41,15 +42,19 @@ async function renderTools() {
         </article>
       `).join('');
     };
-    render('all', '');
-
-    document.querySelectorAll('#toolsTabs .filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#toolsTabs .filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        render(btn.dataset.category, document.getElementById('toolsSearch')?.value || '');
+    const filters = [...document.querySelectorAll('#toolsTabs .filter-btn')];
+    const applyFilter = (button) => {
+      filters.forEach(filter => {
+        filter.classList.toggle('active', filter === button);
+        filter.setAttribute('aria-pressed', String(filter === button));
       });
-    });
+      render(button.dataset.category, document.getElementById('toolsSearch')?.value || '');
+    };
+    filters.forEach(button => button.addEventListener('click', () => applyFilter(button)));
+    const requestedCategory = new URLSearchParams(location.search).get('category') || location.hash.slice(1);
+    const initialFilter = filters.find(button => button.dataset.category === requestedCategory) || filters[0];
+    if (initialFilter) applyFilter(initialFilter);
+    else render('all', '');
     document.getElementById('toolsSearch')?.addEventListener('input', (e) => {
       const active = document.querySelector('#toolsTabs .filter-btn.active')?.dataset.category || 'all';
       render(active, e.target.value);
@@ -64,7 +69,8 @@ async function renderCTF() {
   const grid = document.getElementById('ctfGrid');
   if (!grid) return;
   try {
-    const db = await fetch('../data/database.json').catch(() => fetch('data/database.json'));
+    const db = await fetch('/data/database.json');
+    if (!db.ok) throw new Error('Could not load database');
     const data = await db.json();
     grid.innerHTML = data.ctf.map(c => `
       <a href="${c.url}" target="_blank" rel="noopener" class="glass-card p-6 block hover:scale-105 transition">
@@ -87,7 +93,8 @@ async function renderCTF() {
 // === Resources page ===
 async function renderResources() {
   try {
-    const db = await fetch('../data/database.json').catch(() => fetch('data/database.json'));
+    const db = await fetch('/data/database.json');
+    if (!db.ok) throw new Error('Could not load database');
     const data = await db.json();
     const yt = document.getElementById('youtubeGrid');
     if (yt) yt.innerHTML = data.resources.youtube.map(v => `
@@ -145,7 +152,8 @@ async function renderCommands() {
   const grid = document.getElementById('commandsGrid');
   if (!grid) return;
   try {
-    const db = await fetch('../data/database.json').catch(() => fetch('data/database.json'));
+    const db = await fetch('/data/database.json');
+    if (!db.ok) throw new Error('Could not load database');
     const data = await db.json();
     grid.innerHTML = data.commands.map(cat => `
       <article class="glass-card p-6">
@@ -169,7 +177,7 @@ async function renderCommands() {
 // === Three.js background — Blue & White particles ===
 function initBackground() {
   const container = document.getElementById('canvas-container');
-  if (!container || typeof THREE === 'undefined') return;
+  if (!container || typeof THREE === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   try {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);

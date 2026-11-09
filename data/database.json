@@ -613,9 +613,9 @@
     }
   ],
   "stats": {
-    "tools": 50,
+    "tools": 25,
     "paths": 3,
     "challenges": 6,
-    "articles": 5
+    "articles": 11
   }
 }

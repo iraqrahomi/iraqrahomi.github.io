@@ -6,7 +6,8 @@
   if (!grid) return;
 
   try {
-    const res = await fetch('../data/articles.json').catch(() => fetch('data/articles.json'));
+    const res = await fetch('/data/articles.json');
+    if (!res.ok) throw new Error('Could not load articles');
     const articles = await res.json();
 
     // Detect current page location to build correct relative URLs
@@ -36,16 +37,23 @@
 
     // Filtering
     const filters = document.querySelectorAll('#articleFilters .filter-btn');
-    filters.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filters.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const cat = btn.dataset.filter;
-        document.querySelectorAll('#articlesGrid article').forEach(card => {
-          card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
-        });
+    const levels = { beginner: 'مبتدئ', intermediate: 'متوسط', advanced: 'متقدم' };
+    const applyFilter = (button) => {
+      filters.forEach(filter => {
+        filter.classList.toggle('active', filter === button);
+        filter.setAttribute('aria-pressed', String(filter === button));
       });
-    });
+      grid.querySelectorAll('article').forEach(card => {
+        const matches = button.dataset.level
+          ? card.dataset.level === levels[button.dataset.level]
+          : button.dataset.filter === 'all' || card.dataset.category === button.dataset.filter;
+        card.hidden = !matches;
+      });
+    };
+    filters.forEach(button => button.addEventListener('click', () => applyFilter(button)));
+    const requestedLevel = new URLSearchParams(location.search).get('level') || location.hash.slice(1);
+    const initialFilter = [...filters].find(button => button.dataset.level === requestedLevel) || filters[0];
+    if (initialFilter) applyFilter(initialFilter);
   } catch (err) {
     grid.innerHTML = '<p class="text-slate-600 text-center col-span-full">تعذّر تحميل المقالات. حاول لاحقاً.</p>';
   }

@@ -5,7 +5,8 @@
   if (!grid) return;
 
   try {
-    const res = await fetch('../data/books.json').catch(() => fetch('data/books.json'));
+    const res = await fetch('../data/books.json');
+    if (!res.ok) throw new Error('Could not load books');
     const data = await res.json();
 
     // Category icon/color lookup
@@ -24,12 +25,12 @@
           <div class="text-xs text-slate-500 uppercase tracking-wider">فئة</div>
         </div>
         <div class="glass-card p-5 text-center">
-          <div class="text-3xl font-black text-sky-600 mb-1">${data.stats.totalSize}</div>
-          <div class="text-xs text-slate-500 uppercase tracking-wider">حجم إجمالي</div>
+          <div class="text-3xl font-black text-sky-600 mb-1">${data.books.filter(book => book.summaryUrl).length}</div>
+          <div class="text-xs text-slate-500 uppercase tracking-wider">ملخص متاح</div>
         </div>
         <div class="glass-card p-5 text-center">
-          <div class="text-3xl font-black text-blue-600 mb-1">مجاني</div>
-          <div class="text-xs text-slate-500 uppercase tracking-wider">100%</div>
+          <div class="text-3xl font-black text-blue-600 mb-1">${data.stats.languages.length}</div>
+          <div class="text-xs text-slate-500 uppercase tracking-wider">لغة في الفهرس</div>
         </div>
       `;
     }
@@ -87,8 +88,8 @@
               <i class="fa-solid fa-file-pdf text-red-500 ml-1"></i>${b.language || 'English'}
             </span>
             <div class="flex gap-3">
-              ${b.summaryUrl ? `<a href="${b.summaryUrl}" class="text-blue-700 font-bold hover:text-blue-800 text-sm"><i class="fa-solid fa-book-open ml-1"></i>اقرأ الملخص</a>` : ''}
-              <span class="text-xs text-slate-400"><i class="fa-solid fa-archive ml-1"></i>متاح قريباً</span>
+              ${b.summaryUrl ? `<a href="${b.summaryUrl.replace(/^pages\//, '')}" class="text-blue-700 font-bold hover:text-blue-800 text-sm"><i class="fa-solid fa-book-open ml-1"></i>اقرأ الملخص</a>` : ''}
+              ${b.summaryUrl ? '' : '<span class="text-xs text-slate-500">بيانات الكتاب فقط</span>'}
             </div>
           </div>
         </article>
