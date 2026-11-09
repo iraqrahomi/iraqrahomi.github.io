@@ -65,6 +65,12 @@
       "title": "OSINT",
       "icon": "fa-user-secret",
       "color": "pink"
+    },
+    {
+      "id": "other",
+      "title": "مراجع أخرى",
+      "icon": "fa-book",
+      "color": "slate"
     }
   ],
   "books": [
@@ -81,7 +87,8 @@
         "Malware",
         "Reverse Engineering",
         "Antivirus Bypass"
-      ]
+      ],
+      "downloadUrl": "../books/antivirus-hackers-handbook.pdf"
     },
     {
       "id": "autopsy-kali",
@@ -95,7 +102,8 @@
         "Forensics",
         "Autopsy",
         "Investigation"
-      ]
+      ],
+      "downloadUrl": "../books/autopsy-kali.pdf"
     },
     {
       "id": "black-hat-python",
@@ -110,7 +118,8 @@
         "Hacking",
         "Networking"
       ],
-      "summaryUrl": "pages/book-black-hat-python.html"
+      "summaryUrl": "pages/book-black-hat-python.html",
+      "downloadUrl": "../books/black-hat-python.pdf"
     },
     {
       "id": "bug-bounty-course-1",
@@ -123,7 +132,8 @@
       "tags": [
         "Bug Bounty",
         "Web Security"
-      ]
+      ],
+      "downloadUrl": "../books/bug-bounty-course-1.pdf"
     },
     {
       "id": "bug-bounty-course-3",
@@ -136,7 +146,8 @@
       "tags": [
         "Bug Bounty",
         "Automation"
-      ]
+      ],
+      "downloadUrl": "../books/bug-bounty-course-3.pdf"
     },
     {
       "id": "bug-bounty-course-5",
@@ -150,7 +161,8 @@
         "Bug Bounty",
         "API",
         "Business Logic"
-      ]
+      ],
+      "downloadUrl": "../books/bug-bounty-course-5.pdf"
     },
     {
       "id": "bug-bounty-course-6",
@@ -163,7 +175,8 @@
       "tags": [
         "Bug Bounty",
         "Recon"
-      ]
+      ],
+      "downloadUrl": "../books/bug-bounty-course-6.pdf"
     },
     {
       "id": "bug-bounty-course-7",
@@ -177,7 +190,8 @@
         "Bug Bounty",
         "Mobile",
         "Android"
-      ]
+      ],
+      "downloadUrl": "../books/bug-bounty-course-7.pdf"
     },
     {
       "id": "bug-bounty-course-8",
@@ -191,7 +205,8 @@
         "Bug Bounty",
         "Authentication",
         "OAuth"
-      ]
+      ],
+      "downloadUrl": "../books/bug-bounty-course-8.pdf"
     },
     {
       "id": "bug-bounty-course-9",
@@ -204,7 +219,8 @@
       "tags": [
         "Bug Bounty",
         "Chaining"
-      ]
+      ],
+      "downloadUrl": "../books/bug-bounty-course-9.pdf"
     },
     {
       "id": "bug-bounty-tools",
@@ -217,7 +233,8 @@
       "tags": [
         "Bug Bounty",
         "Tools"
-      ]
+      ],
+      "downloadUrl": "../books/bug-bounty-tools.pdf"
     },
     {
       "id": "bug-bounty-training",
@@ -231,7 +248,8 @@
         "Bug Bounty",
         "Training"
       ],
-      "summaryUrl": "pages/book-bug-bounty-rfi.html"
+      "summaryUrl": "pages/book-bug-bounty-rfi.html",
+      "downloadUrl": "../books/bug-bounty-training.pdf"
     },
     {
       "id": "bypasses-waf",
@@ -245,7 +263,8 @@
         "WAF",
         "Bypass",
         "Web Security"
-      ]
+      ],
+      "downloadUrl": "../books/bypasses-waf.pdf"
     },
     {
       "id": "comptia-security-plus",
@@ -260,7 +279,8 @@
         "Cheat Sheet",
         "Certification"
       ],
-      "summaryUrl": "pages/book-comptia-security-plus.html"
+      "summaryUrl": "pages/book-comptia-security-plus.html",
+      "downloadUrl": "../books/comptia-security-plus.pdf"
     },
     {
       "id": "encryption-hashing",
@@ -274,7 +294,8 @@
         "Cryptography",
         "Encryption",
         "Hashing"
-      ]
+      ],
+      "downloadUrl": "../books/encryption-hashing.pdf"
     },
     {
       "id": "ethical-hacking-python",
@@ -288,7 +309,8 @@
         "Python",
         "Hacking",
         "Tools Development"
-      ]
+      ],
+      "downloadUrl": "../books/ethical-hacking-python.pdf"
     },
     {
       "id": "dmitry-tool",
@@ -302,7 +324,8 @@
         "OSINT",
         "Reconnaissance",
         "Dmitry"
-      ]
+      ],
+      "downloadUrl": "../books/dmitry-tool.pdf"
     },
     {
       "id": "from-day-zero-to-zero-day",
@@ -317,7 +340,8 @@
         "Zero-Day",
         "Vulnerability Research",
         "Exploit Development"
-      ]
+      ],
+      "downloadUrl": "../books/from-day-zero-to-zero-day.pdf"
     },
     {
       "id": "google-darks",
@@ -331,7 +355,8 @@
         "Google Dorks",
         "OSINT",
         "Recon"
-      ]
+      ],
+      "downloadUrl": "../books/google-darks.pdf"
     },
     {
       "id": "hacker-roadmap",
@@ -345,7 +370,8 @@
         "Roadmap",
         "Learning Path"
       ],
-      "summaryUrl": "pages/book-hacker-roadmap.html"
+      "summaryUrl": "pages/book-hacker-roadmap.html",
+      "downloadUrl": "../books/hacker-roadmap.pdf"
     },
     {
       "id": "kali-linux-pdf",
@@ -359,7 +385,8 @@
         "Kali Linux",
         "Pentesting",
         "Tools"
-      ]
+      ],
+      "downloadUrl": "../books/kali-linux-pdf.pdf"
     },
     {
       "id": "linux-basics-hacking",
@@ -373,7 +400,8 @@
         "Linux",
         "Hacking",
         "Beginner"
-      ]
+      ],
+      "downloadUrl": "../books/linux-basics-hacking.pdf"
     },
     {
       "id": "linux-cmd-cheatsheet",
@@ -387,7 +415,8 @@
         "Linux",
         "Cheat Sheet",
         "Commands"
-      ]
+      ],
+      "downloadUrl": "../books/linux-cmd-cheatsheet.pdf"
     },
     {
       "id": "linux-security-fundamentals",
@@ -401,7 +430,8 @@
         "Linux Security",
         "Hardening",
         "SELinux"
-      ]
+      ],
+      "downloadUrl": "../books/linux-security-fundamentals.pdf"
     },
     {
       "id": "metasploit-2nd",
@@ -415,7 +445,8 @@
         "Metasploit",
         "Exploitation",
         "Framework"
-      ]
+      ],
+      "downloadUrl": "../books/metasploit-2nd.pdf"
     },
     {
       "id": "networking-fundamentals",
@@ -429,7 +460,8 @@
         "Networking",
         "TCP/IP",
         "DNS"
-      ]
+      ],
+      "downloadUrl": "../books/networking-fundamentals.pdf"
     },
     {
       "id": "red-team-guide",
@@ -443,7 +475,8 @@
         "Red Team",
         "Operations",
         "Adversary Simulation"
-      ]
+      ],
+      "downloadUrl": "../books/red-team-guide.pdf"
     },
     {
       "id": "red-team-toolkit",
@@ -457,7 +490,8 @@
         "Red Team",
         "Tools",
         "C2"
-      ]
+      ],
+      "downloadUrl": "../books/red-team-toolkit.pdf"
     },
     {
       "id": "soc-fundamentals",
@@ -471,7 +505,8 @@
         "SOC",
         "SIEM",
         "Incident Response"
-      ]
+      ],
+      "downloadUrl": "../books/soc-fundamentals.pdf"
     },
     {
       "id": "soc-open-source",
@@ -485,7 +520,8 @@
         "SOC",
         "Open Source",
         "SIEM"
-      ]
+      ],
+      "downloadUrl": "../books/soc-open-source.pdf"
     },
     {
       "id": "wifi-hacking",
@@ -499,7 +535,8 @@
         "WiFi",
         "WPA2",
         "Wireless"
-      ]
+      ],
+      "downloadUrl": "../books/wifi-hacking.pdf"
     },
     {
       "id": "wifi-hacking-notes",
@@ -512,16 +549,88 @@
       "tags": [
         "WiFi",
         "Notes"
-      ]
+      ],
+      "downloadUrl": "../books/wifi-hacking-notes.pdf"
+    },
+    {
+      "id": "blue-team-toolkit",
+      "title": "Blue Team Tools",
+      "file": "blue_team_toolkit.pdf",
+      "category": "soc",
+      "level": "مرجع",
+      "language": "English",
+      "pages": 72,
+      "description": "أدوات وموارد لفرق الدفاع الأمني.",
+      "tags": [],
+      "downloadUrl": "../books/blue-team-toolkit.pdf"
+    },
+    {
+      "id": "top-hacker-methodologies",
+      "title": "The Top Hacker Methodologies & Tools Notes",
+      "file": "pdf1737733544.pdf",
+      "category": "bug-bounty",
+      "level": "مرجع",
+      "language": "English",
+      "pages": 23,
+      "description": "ملاحظات حول منهجيات البحث عن الثغرات وأدواتها.",
+      "tags": [],
+      "downloadUrl": "../books/top-hacker-methodologies.pdf"
+    },
+    {
+      "id": "unrestricted-file-upload-guide",
+      "title": "Comprehensive Guide on Unrestricted File Upload",
+      "file": "Bug Bounty Course-1 (2).pdf",
+      "category": "web-security",
+      "level": "مرجع",
+      "language": "English",
+      "pages": 19,
+      "description": "دليل حول ثغرات رفع الملفات غير المقيّد.",
+      "tags": [],
+      "downloadUrl": "../books/unrestricted-file-upload-guide.pdf"
+    },
+    {
+      "id": "the-cyber-bite-facebook",
+      "title": "Hacking Facebook",
+      "file": "Facebook Hacking.pdf",
+      "category": "web-security",
+      "level": "مرجع",
+      "language": "English",
+      "pages": 9,
+      "description": "مطوية من The Cyber Bite عن أمن حسابات فيسبوك.",
+      "tags": [],
+      "downloadUrl": "../books/the-cyber-bite-facebook.pdf"
+    },
+    {
+      "id": "kiyosaki-conspiracy-of-the-rich",
+      "title": "Conspiracy of the Rich — Заговор богатых",
+      "file": "Kiyosaki_Zagovor-bogatyh.pdf",
+      "category": "other",
+      "level": "مرجع",
+      "language": "Russian",
+      "pages": 299,
+      "description": "كتاب في الثقافة المالية باللغة الروسية.",
+      "tags": [],
+      "downloadUrl": "../books/kiyosaki-conspiracy-of-the-rich.pdf"
+    },
+    {
+      "id": "python-complete-handwritten-notes",
+      "title": "Python Complete Handwritten Notes",
+      "file": "Python Complete Handwritten Notes.pdf",
+      "category": "other",
+      "level": "مرجع",
+      "language": null,
+      "pages": 77,
+      "description": "ملاحظات مكتوبة بخط اليد لتعلّم Python.",
+      "tags": [],
+      "downloadUrl": "../books/python-complete-handwritten-notes.pdf"
     }
   ],
   "stats": {
-    "totalBooks": 32,
-    "categories": 11,
-    "totalSize": "120 MB",
+    "totalBooks": 38,
+    "categories": 12,
     "languages": [
       "English",
-      "Arabic"
+      "Russian"
     ]
   }
 }

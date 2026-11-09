@@ -1,5 +1,5 @@
 // Service Worker for مرجع الأمن السيبراني
-const CACHE_NAME = 'cyberref-v2';
+const CACHE_NAME = 'cyberref-v3';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -48,7 +48,7 @@ self.addEventListener('fetch', (event) => {
         const cached = await cache.match(event.request, { ignoreSearch: true });
         return cached || Response.error();
       }
-      if (response.ok) {
+      if (response.ok && !new URL(event.request.url).pathname.startsWith('/books/')) {
         await cache.put(event.request, response.clone()).catch(() => {});
       }
       return response;

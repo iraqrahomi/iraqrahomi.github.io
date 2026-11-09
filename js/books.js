@@ -29,8 +29,8 @@
           <div class="text-xs text-slate-500 uppercase tracking-wider">ملخص متاح</div>
         </div>
         <div class="glass-card p-5 text-center">
-          <div class="text-3xl font-black text-blue-600 mb-1">${data.stats.languages.length}</div>
-          <div class="text-xs text-slate-500 uppercase tracking-wider">لغة في الفهرس</div>
+          <div class="text-3xl font-black text-blue-600 mb-1">${data.books.filter(book => book.downloadUrl).length}</div>
+          <div class="text-xs text-slate-500 uppercase tracking-wider">ملف قابل للتنزيل</div>
         </div>
       `;
     }
@@ -83,13 +83,13 @@
           <div class="flex flex-wrap gap-1 mb-4">
             ${(b.tags || []).slice(0, 3).map(t => `<span class="chip-soft text-xs">#${t}</span>`).join('')}
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
             <span class="text-xs text-slate-500">
-              <i class="fa-solid fa-file-pdf text-red-500 ml-1"></i>${b.language || 'English'}
+              <i class="fa-solid fa-file-pdf text-red-500 ml-1"></i>${b.language || 'PDF'}
             </span>
-            <div class="flex gap-3">
+            <div class="flex flex-wrap gap-3">
               ${b.summaryUrl ? `<a href="${b.summaryUrl.replace(/^pages\//, '')}" class="text-blue-700 font-bold hover:text-blue-800 text-sm"><i class="fa-solid fa-book-open ml-1"></i>اقرأ الملخص</a>` : ''}
-              ${b.summaryUrl ? '' : '<span class="text-xs text-slate-500">بيانات الكتاب فقط</span>'}
+              ${b.downloadUrl ? `<a href="${b.downloadUrl}" download class="text-blue-700 font-bold hover:text-blue-800 text-sm"><i class="fa-solid fa-download ml-1" aria-hidden="true"></i>تنزيل PDF</a>` : ''}
             </div>
           </div>
         </article>
