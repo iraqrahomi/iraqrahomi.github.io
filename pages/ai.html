@@ -1,35 +1,28 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>مكتبة برومبتات الذكاء الاصطناعي | CyberAr</title>
-  <meta name="description" content="400 برومبت مصنف للصور والتصميم والأعمال والدراسة والطبخ والإنجليزية والقيادة، مع زر نسخ لكل برومبت.">
-  <link rel="canonical" href="https://iraqrahomi.github.io/pages/ai.html">
-  <link rel="stylesheet" href="../css/learning.css">
-  <link rel="stylesheet" href="../css/prompts.css">
-  <script src="../js/prompts.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو البرومبتات | CyberAr</title>
+<meta name="description" content="400 برومبت قابل للتخصيص عبر 8 مجالات. اختر مهمتك، عدّل السياق وانسخ البرومبت.">
+<link rel="canonical" href="https://iraqrahomi.github.io/pages/ai.html">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="../css/prompts.css"><script src="../js/prompts.js" defer></script>
 </head>
-<body class="learning-page">
-  <header class="learning-header">
-    <a class="learning-brand" href="../index.html" dir="ltr">CyberAr</a>
-    <nav aria-label="التنقل"><a href="books.html">الكتب</a><a href="blog.html">المقالات</a></nav>
-  </header>
-  <main>
-    <section class="learning-hero">
-      <div class="learning-wrap">
-        <p class="learning-kicker">مكتبة الذكاء الاصطناعي</p>
-        <h1>برومبت يناسب مهمتك</h1>
-        <p>اختر التصنيف، وانسخ البرومبت، ثم استبدل الحقول بين الأقواس بمعلوماتك.</p>
-      </div>
-    </section>
-    <div class="learning-wrap learning-content">
-      <p>إعداد المحتوى الأصلي — PromptArabi · المهندس محمد</p>
-      <label for="prompt-category">التصنيف</label>
-      <select id="prompt-category"><option value="">جميع الأصناف</option></select>
-      <p id="prompt-status" role="status" aria-live="polite">جارٍ تحميل البرومبتات…</p>
-      <div id="prompt-list"></div>
-    </div>
-  </main>
-</body>
-</html>
+<body>
+<header class="topbar"><a class="brand" href="../index.html" dir="ltr">Cyber<span>Ar</span></a><nav aria-label="التنقل الرئيسي"><a href="../index.html">الرئيسية</a><a href="books.html">المكتبة</a><a href="ai.html" aria-current="page">الذكاء الاصطناعي</a></nav></header>
+<main>
+<section class="hero">
+<div><p class="eyebrow">CYBERAR / AI STUDIO</p><h1>فكرة واضحة.<br><span>برومبت يصنع الفرق.</span></h1><p class="intro">حوّل مهمتك إلى تعليمات دقيقة. اختر المجال، خصّص السياق، وانسخ برومبتك إلى أداة الذكاء الاصطناعي.</p><a class="primary" href="#workspace">استكشف البرومبتات ←</a><p class="hero-meta">400 برومبت <span>•</span> 8 مجالات <span>•</span> قابل للتخصيص</p></div>
+<aside class="anatomy" aria-label="مكونات البرومبت"><div class="window-bar"><span>داخل كل برومبت</span><span aria-hidden="true">● ● ●</span></div><ol><li><b>01</b><div><strong>دور متخصص</strong><small>خبرة تناسب مجال مهمتك</small></div></li><li><b>02</b><div><strong>سياق ومدخلات</strong><small>هدفك وجمهورك وقيودك</small></div></li><li><b>03</b><div><strong>نتيجة محددة</strong><small>شكل المخرج ومعايير الجودة</small></div></li></ol></aside>
+</section>
+<section class="workspace" id="workspace" aria-labelledby="library-title">
+<div class="section-heading"><div><p class="eyebrow">مكتبة الأوامر</p><h2 id="library-title">ما الذي تريد إنجازه؟</h2></div><label class="search"><span class="sr-only">ابحث عن برومبت</span><input id="prompt-search" type="search" placeholder="ابحث عن فكرة، مهمة أو موضوع…"></label></div>
+<div id="categories" class="categories" role="group" aria-label="أصناف البرومبتات"></div>
+<div class="results"><p id="result-count"></p><p id="prompt-status" role="status" aria-live="polite">جارٍ تحميل المكتبة…</p></div>
+<div id="prompt-list"></div><button id="load-more" class="secondary" hidden>عرض المزيد</button>
+</section>
+</main>
+<dialog id="prompt-dialog"><div class="dialog-head"><span id="dialog-category"></span><button id="close-dialog" class="secondary" aria-label="إغلاق معاينة البرومبت">إغلاق ×</button></div><h2 id="dialog-title"></h2><label for="prompt-editor">خصّص الحقول بين الأقواس بما يناسبك</label><textarea id="prompt-editor" dir="rtl"></textarea><div class="dialog-footer"><p id="copy-status" role="status" aria-live="polite"></p><button id="copy-custom" class="primary">نسخ البرومبت المخصص</button></div></dialog>
+<footer>CyberAr · أدوات تساعدك على صياغة مهمتك بوضوح</footer>
+</body></html>

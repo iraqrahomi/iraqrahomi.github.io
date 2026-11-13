@@ -1,59 +1,94 @@
 (async function () {
   const list = document.getElementById('prompt-list');
-  const select = document.getElementById('prompt-category');
+  const categories = document.getElementById('categories');
+  const search = document.getElementById('prompt-search');
   const status = document.getElementById('prompt-status');
+  const count = document.getElementById('result-count');
+  const more = document.getElementById('load-more');
+  const dialog = document.getElementById('prompt-dialog');
+  const editor = document.getElementById('prompt-editor');
+  const copyStatus = document.getElementById('copy-status');
+  let active = '';
+  let limit = 18;
+  let opener;
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  }
+  async function copyText(text, feedback) {
+    try {
+      await navigator.clipboard.writeText(text);
+      feedback.textContent = 'تم نسخ البرومبت. خصّص الحقول قبل استخدامه.';
+    } catch {
+      editor.value = text;
+      if (!dialog.open) dialog.showModal();
+      editor.focus();
+      editor.select();
+      copyStatus.textContent = 'انسخ النص المحدد باستخدام أمر النسخ في جهازك.';
+    }
+  }
+  document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => { if (opener?.isConnected) opener.focus(); });
+  document.getElementById('copy-custom').addEventListener('click', () => copyText(editor.value, copyStatus));
   try {
     const response = await fetch('../data/prompts.json');
     if (!response.ok) throw new Error('Could not load prompts');
     const data = await response.json();
-    const cards = [];
-    for (const category of data.categories) {
-      const option = document.createElement('option');
-      option.value = category.id;
-      option.textContent = category.title;
-      select.append(option);
-      for (const prompt of category.prompts) {
-        const card = document.createElement('article');
-        card.className = 'prompt-card';
-        const label = document.createElement('span');
-        label.className = 'prompt-category-label';
-        label.textContent = category.title;
-        const heading = document.createElement('h2');
-        heading.textContent = prompt.title;
-        const text = document.createElement('p');
-        text.textContent = prompt.text;
-        const copy = document.createElement('button');
-        copy.type = 'button';
-        copy.textContent = 'نسخ البرومبت';
-        copy.setAttribute('aria-label', 'نسخ ' + prompt.title);
-        copy.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(prompt.text);
-            status.textContent = 'تم نسخ «' + prompt.title + '»';
-          } catch {
-            const selection = window.getSelection();
-            const range = document.createRange();
-            range.selectNodeContents(text);
-            selection.removeAllRanges();
-            selection.addRange(range);
-            status.textContent = 'حدّدنا النص. انسخه من قائمة النسخ في جهازك.';
-          }
+    const prompts = data.categories.flatMap(category => category.prompts.map(prompt => ({
+      ...prompt, categoryId: category.id, categoryTitle: category.title
+    })));
+    const normalize = text => text.normalize('NFKD').replace(/[\u064b-\u065f\u0670]/g, '').toLowerCase();
+    function render() {
+      const query = normalize(search.value.trim());
+      const matches = prompts.filter(prompt =>
+        (!active || prompt.categoryId === active) &&
+        normalize(prompt.title + ' ' + prompt.summary + ' ' + prompt.categoryTitle).includes(query));
+      list.replaceChildren();
+      for (const prompt of matches.slice(0, limit)) {
+        const card = element('article', 'prompt-card', '');
+        const preview = element('button', 'secondary', 'معاينة وتخصيص');
+        preview.type = 'button';
+        preview.setAttribute('aria-label', 'معاينة وتخصيص ' + prompt.title);
+        preview.addEventListener('click', () => {
+          opener = preview;
+          document.getElementById('dialog-title').textContent = prompt.title;
+          document.getElementById('dialog-category').textContent = prompt.categoryTitle;
+          editor.value = prompt.text;
+          copyStatus.textContent = '';
+          dialog.showModal();
         });
-        card.append(label, heading, text, copy);
+        const copy = element('button', 'primary', 'نسخ البرومبت');
+        copy.type = 'button';
+        copy.setAttribute('aria-label', 'نسخ ' + prompt.title);
+        copy.addEventListener('click', () => { opener = copy; copyText(prompt.text, status); });
+        const actions = element('div', 'card-actions', '');
+        actions.append(preview, copy);
+        card.append(element('span', 'tag', prompt.categoryTitle),
+          element('h3', '', prompt.title), element('p', '', prompt.summary), actions);
         list.append(card);
-        cards.push({ card, category: category.id });
       }
+      count.textContent = matches.length + ' برومبت · عرض ' + Math.min(limit, matches.length);
+      status.textContent = matches.length ? '' : 'لا توجد نتائج. جرّب كلمة أخرى أو صنفًا مختلفًا.';
+      more.hidden = limit >= matches.length;
     }
-    const filter = () => {
-      let count = 0;
-      for (const item of cards) {
-        item.card.hidden = Boolean(select.value && item.category !== select.value);
-        if (!item.card.hidden) count++;
-      }
-      status.textContent = count + ' برومبت';
-    };
-    select.addEventListener('change', filter);
-    filter();
+    for (const category of [{ id: '', title: 'جميع المجالات', prompts }, ...data.categories]) {
+      const button = element('button', 'category', category.title);
+      button.type = 'button';
+      button.append(element('span', '', String(category.prompts.length)));
+      button.setAttribute('aria-pressed', String(category.id === active));
+      button.addEventListener('click', () => {
+        active = category.id;
+        limit = 18;
+        for (const peer of categories.children) peer.setAttribute('aria-pressed', String(peer === button));
+        render();
+      });
+      categories.append(button);
+    }
+    search.addEventListener('input', () => { limit = 18; render(); });
+    more.addEventListener('click', () => { limit += 18; render(); });
+    render();
   } catch {
     status.textContent = 'تعذّر تحميل البرومبتات. أعد تحميل الصفحة للمحاولة.';
   }
