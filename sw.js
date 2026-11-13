@@ -1,5 +1,5 @@
 // Service Worker for مرجع الأمن السيبراني
-const CACHE_NAME = 'cyberref-v3';
+const CACHE_NAME = 'cyberref-v4';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -18,6 +18,10 @@ const PRECACHE = [
   '/pages/blog.html',
   '/pages/books.html',
   '/pages/start.html',
+  '/pages/ai.html',
+  '/js/prompts.js',
+  '/css/prompts.css',
+  '/data/prompts.json',
   '/pages/about.html',
   '/pages/commands.html'
 ];
