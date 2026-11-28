@@ -598,3 +598,62 @@ footer a:hover svg,
   .cyber-hero h1 span, .cyber-kicker, .cyber-intro { color: #132c3e; }
   .cyber-console, .cyber-actions { display: none; }
 }
+/* Shared responsive layout and touch navigation */
+img, video { max-inline-size: 100%; height: auto; }
+iframe, input, select, textarea { max-inline-size: 100%; }
+.glass-card, .list-row, .cmd-block { min-inline-size: 0; }
+.glass-card :is(h2, h3, h4, p), .prose-content { overflow-wrap: anywhere; }
+pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.prose-content table { inline-size: 100%; }
+.prose-content :is(th, td) { overflow-wrap: anywhere; }
+.list-row { flex-wrap: wrap; gap: .4rem 1rem; }
+.list-row code, .cmd-block code { overflow-wrap: anywhere; }
+.filter-btn { min-block-size: 44px; }
+#bookSearch, #toolsSearch { padding-inline-end: 3rem; }
+
+@media (max-width: 1023px) {
+  /* Interior pages use the same links on every screen. */
+  body:not(.cyber-home) > nav.fixed {
+    position: static;
+    background: #f8fcfd;
+    backdrop-filter: none;
+  }
+  body:not(.cyber-home) > nav.fixed > div {
+    flex-wrap: wrap;
+    gap: .4rem 1.25rem;
+    padding-block: .65rem;
+    padding-inline: clamp(.75rem, 3vw, 1.5rem);
+  }
+  body:not(.cyber-home) > nav.fixed > div > .hidden {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 0 clamp(.75rem, 3vw, 1.5rem);
+  }
+  body:not(.cyber-home) > nav.fixed .nav-link {
+    display: inline-flex;
+    min-block-size: 44px;
+    align-items: center;
+  }
+  body:not(.cyber-home) > nav.fixed + :is(header, main, article, section).pt-32 {
+    padding-block-start: clamp(2rem, 5vw, 3.75rem);
+  }
+  .cyber-home [data-home-menu] { min-inline-size: 44px; min-block-size: 44px; }
+  .cyber-home #mobileMenu a { display: flex; align-items: center; min-block-size: 44px; }
+}
+@media (max-width: 480px) {
+  .cyber-home > nav > div,
+  .cyber-home main > section { padding-inline: 1rem; }
+  .cyber-actions > a { min-block-size: 48px; flex: 1 1 100%; }
+  .cyber-radar { width: min(100%, 11rem); }
+  #statsGrid { gap: .75rem; }
+  #statsGrid > * { min-inline-size: 0; padding-inline: .5rem; }
+  .prose-content :is(th, td) { padding-inline: .4rem; }
+}
+@media (hover: none) {
+  .glass-card:hover, .list-row:hover { transform: none; }
+}
