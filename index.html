@@ -35,7 +35,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 
-  <meta name="theme-color" content="#0ea5e9">
+  <meta name="theme-color" content="#081522">
   <meta name="msapplication-navbutton-color" content="#0ea5e9">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
@@ -112,7 +112,6 @@
   </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -122,16 +121,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 
-<body class="bg-white text-slate-900 overflow-x-hidden">
-  <div id="canvas-container" aria-hidden="true"></div>
+<body class="cyber-home bg-white text-slate-900 overflow-x-hidden">
+  <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
 
   <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200">
+  <nav aria-label="التنقل الرئيسي" class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3">
         <img src="assets/icons/logo.svg" alt="CyberAr Logo" class="h-10" loading="eager">
       </a>
-      <div class="hidden md:flex items-center gap-8">
+      <div class="hidden lg:flex items-center gap-5">
         <a href="#home" class="nav-link active">الرئيسية</a>
         <a href="#paths" class="nav-link">مسارات التعلم</a>
         <a href="pages/tools.html" class="nav-link">الأدوات</a>
@@ -143,74 +142,49 @@
         <a href="pages/deploy.html" class="nav-link">النشر</a>
         <a href="pages/about.html" class="nav-link">عنّي</a>
       </div>
-      <button class="md:hidden text-2xl text-slate-700" onclick="toggleMobileMenu()" aria-label="القائمة">
+      <button class="lg:hidden text-2xl text-slate-700" onclick="toggleMobileMenu()" aria-label="القائمة" aria-controls="mobileMenu" aria-expanded="false" data-home-menu>
         <i class="fa-solid fa-bars"></i>
       </button>
     </div>
   </nav>
 
   <!-- Mobile Menu -->
-  <div id="mobileMenu" class="fixed inset-0 z-40 hidden flex-col items-center justify-center gap-6">
+  <div id="mobileMenu" class="fixed inset-0 z-40 hidden flex-col items-center gap-4">
     <a href="#home" class="text-2xl font-bold" onclick="toggleMobileMenu()">الرئيسية</a>
     <a href="#paths" class="text-2xl font-bold" onclick="toggleMobileMenu()">مسارات التعلم</a>
     <a href="pages/tools.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">الأدوات</a>
     <a href="pages/ctf.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">التحديات</a>
     <a href="pages/resources.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">الموارد</a>
     <a href="pages/books.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">المكتبة</a>
+    <a href="pages/ai.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">الذكاء الاصطناعي</a>
     <a href="pages/blog.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">المقالات</a>
     <a href="pages/deploy.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">النشر</a>
     <a href="pages/about.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">عنّي</a>
   </div>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative pt-20">
-    <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
-      <div class="section-eyebrow">🛡️ CyberAr — مرجعك السيبراني بالعربي</div>
-      <h1 class="text-4xl md:text-7xl font-black mb-6 leading-tight">
-        <span class="glitch-text" data-text="من الصفر">من الصفر</span>
-        <br>
-        <span class="section-title accent">إلى الاحتراف السيبراني</span>
-      </h1>
-      <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-        <strong class="text-cyan-600">25 أداة احترافية</strong>، <strong class="text-blue-600">فهرس يضم 38 كتابًا</strong>، و<strong class="text-sky-600">3 مستويات للتعلّم</strong> في مرجع واحد شامل للمختصين العرب.
-      </p>
-
-      <!-- Stats -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mb-12">
-        <div class="glass-card p-5">
-          <div class="text-3xl md:text-4xl font-black text-cyan-600 mb-1">25</div>
-          <div class="text-xs text-slate-500 uppercase tracking-wider">أداة</div>
+  <main id="main-content" tabindex="-1">
+    <section id="home" class="cyber-hero" aria-labelledby="home-title">
+      <div class="cyber-hero-inner">
+        <div class="cyber-hero-copy">
+          <p class="cyber-kicker">منصة عربية لتعلّم الأمن السيبراني</p>
+          <h1 id="home-title">تعلّم الأمن السيبراني <span>خطوة بخطوة.</span></h1>
+          <p class="cyber-intro">ابدأ بأساسيات الشبكات ولينكس وأمن الويب، ثم ارجع إلى الأدوات والكتب والمقالات عندما تحتاج إلى التعمّق.</p>
+          <div class="cyber-actions">
+            <a href="pages/start.html" class="btn-primary">ابدأ مسار المبتدئ <span aria-hidden="true">←</span></a>
+            <a href="#paths" class="btn-secondary">استكشف المسارات</a>
+          </div>
         </div>
-        <div class="glass-card p-5">
-          <div class="text-3xl md:text-4xl font-black text-blue-600 mb-1">38</div>
-          <div class="text-xs text-slate-500 uppercase tracking-wider">عنوان في الفهرس</div>
-        </div>
-        <div class="glass-card p-5">
-          <div class="text-3xl md:text-4xl font-black text-sky-600 mb-1">6</div>
-          <div class="text-xs text-slate-500 uppercase tracking-wider">منصات CTF</div>
-        </div>
-        <div class="glass-card p-5">
-          <div class="text-3xl md:text-4xl font-black text-cyan-700 mb-1">100%</div>
-          <div class="text-xs text-slate-500 uppercase tracking-wider">مجاني</div>
+        <div class="cyber-console">
+          <div class="cyber-console-head"><span>مداخل التعلّم</span><bdi>CyberAr</bdi></div>
+          <div class="cyber-radar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <ul class="cyber-console-links">
+            <li><a href="pages/books.html">مكتبة الكتب <span aria-hidden="true">↗</span></a></li>
+            <li><a href="pages/tools.html">دليل الأدوات <span aria-hidden="true">↗</span></a></li>
+            <li><a href="pages/blog.html">المقالات <span aria-hidden="true">↗</span></a></li>
+          </ul>
         </div>
       </div>
-
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="#paths" class="btn-primary">
-          <i class="fa-solid fa-rocket ml-2"></i>
-          ابدأ الآن
-        </a>
-        <a href="pages/books.html" class="btn-secondary">
-          <i class="fa-solid fa-book ml-2"></i>
-          المكتبة المجانية
-        </a>
-      </div>
-    </div>
-
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-      <i class="fa-solid fa-chevrons-down text-slate-400 text-2xl"></i>
-    </div>
-  </section>
+    </section>
 
   <!-- Learning Paths Section -->
   <section id="paths" class="py-24 px-6" aria-labelledby="paths-heading">
@@ -404,7 +378,10 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
+
   <footer class="py-12 px-6 bg-slate-50 border-t border-slate-200">
     <div class="max-w-6xl mx-auto">
       <div class="grid md:grid-cols-4 gap-8 mb-8">
@@ -451,6 +428,22 @@
   </footer>
 
   <script src="js/app.js"></script>
+  <script>
+    const homeMenu = document.getElementById('mobileMenu');
+    const mobileToggle = document.querySelector('[data-home-menu]');
+
+    new MutationObserver(() => {
+      mobileToggle.setAttribute('aria-expanded', String(!homeMenu.classList.contains('hidden')));
+      if (!homeMenu.classList.contains('hidden')) homeMenu.querySelector('a').focus();
+    }).observe(homeMenu, { attributes: true, attributeFilter: ['class'] });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !homeMenu.classList.contains('hidden')) {
+        toggleMobileMenu();
+        mobileToggle.focus();
+      }
+    });
+  </script>
   <script src="js/articles-loader.js"></script>
 </body>
 </html>
