@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://iraqrahomi.github.io/pages/ai.html">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/prompts.css?v=20261207-custom1"><script src="../js/prompts.js?v=20261207-custom1" defer></script>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/prompts.css?v=20261207-simple1"><script src="../js/prompts.js?v=20261207-simple1" defer></script>
 <link rel="stylesheet" href="/css/identity.css?v=20261207-audit3">
 <script src="/js/site-ui.js?v=20261207-audit3" defer></script>
 <meta name="theme-color" content="#0b2030">
@@ -39,11 +39,10 @@
 <div id="prompt-list"></div><button id="load-more" class="secondary" hidden>عرض المزيد</button>
 </section>
 </main>
-<dialog id="prompt-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span id="dialog-category"></span><button id="close-dialog" class="secondary" aria-label="إغلاق معاينة البرومبت">إغلاق ×</button></div><h2 id="dialog-title"></h2><p class="customizer-intro">أكمل تفاصيل مهمتك، وأضف التعديلات التي تريدها لتحصل على برومبت مخصّص جاهز للنسخ. تُجهّز النسخة في جهازك دون إرسال مدخلاتك.</p>
-<fieldset class="prompt-fields"><legend>١. تفاصيل البرومبت</legend><div id="prompt-fields" class="field-grid"></div></fieldset>
-<label for="prompt-changes">٢. ما التعديلات الإضافية التي تريدها؟ <span>(اختياري)</span></label><textarea id="prompt-changes" rows="3" maxlength="6000" placeholder="مثال: باللهجة العراقية، بأسلوب مبسّط، وفي جدول لا يتجاوز صفحة واحدة."></textarea>
-<div class="build-actions"><button id="build-prompt" class="primary" type="button">تجهيز البرومبت النهائي</button><p id="build-status" role="status" aria-live="polite"></p></div>
-<label id="editor-label" for="prompt-editor">٣. معاينة القالب — أكمل التفاصيل ثم جهّز النسخة النهائية</label><textarea id="prompt-editor" dir="rtl"></textarea><div class="dialog-footer"><p id="copy-status" role="status" aria-live="polite"></p><button id="copy-custom" class="primary">نسخ البرومبت</button></div></dialog>
+<dialog id="prompt-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span id="dialog-category"></span><button id="close-dialog" class="secondary" aria-label="إغلاق معاينة البرومبت">إغلاق ×</button></div><h2 id="dialog-title"></h2><p class="customizer-intro">اكتب طلبك بطريقتك، ونجهّز لك البرومبت للنسخ.</p>
+<label for="prompt-changes">شنو تريد تعدّل؟</label><textarea id="prompt-changes" rows="3" maxlength="6000" placeholder="مثال: أريد أفكار عن الأمن السيبراني للطلاب، باللهجة العراقية وبأسلوب بسيط."></textarea>
+<div class="build-actions"><button id="build-prompt" class="primary" type="button">جهّز البرومبت</button><p id="build-status" role="status" aria-live="polite"></p></div>
+<details id="prompt-result"><summary id="editor-label">البرومبت الأصلي</summary><textarea id="prompt-editor" dir="rtl"></textarea><div class="dialog-footer"><p id="copy-status" role="status" aria-live="polite"></p><button id="copy-custom" class="primary">نسخ البرومبت</button></div></details></dialog>
 <footer class="site-footer"><div class="site-footer-inner"><div><a href="/" class="footer-brand" dir="ltr">Cyber<span>Ar</span></a><p>معرفة واضحة. تعلّم عملي.<br>مرجع عربي للشبكات والأمن السيبراني.</p></div><nav aria-label="روابط التعلّم"><strong>تعلّم واستكشف</strong><a href="/pages/start.html">ابدأ من الأساسيات</a><a href="/pages/books.html">الكتب والملخصات</a><a href="/pages/ctf.html">التحديات العملية</a></nav><nav aria-label="روابط المنصة"><strong>حول CyberAr</strong><a href="/pages/about.html">عن المنصة ومؤسسها</a><a href="https://t.me/endiraq" target="_blank" rel="noopener">مجتمع Telegram</a><a href="mailto:cyberhares.alanbar@proton.me">تواصل بالبريد</a></nav></div><div class="site-footer-bottom"><span>CyberAr · رحومي البراهيم</span><span>تعلّم بمسؤولية، وطبّق بإذن.</span><a href="/feed.xml">RSS</a></div></footer>
 <dialog id="site-search" aria-labelledby="site-search-title"><div class="search-dialog-head"><h2 id="site-search-title">ابحث في CyberAr</h2><button type="button" class="site-search-close" aria-label="إغلاق البحث">إغلاق</button></div><label for="site-query">مقالات وكتب وأدوات في مكان واحد</label><input id="site-query" type="search" placeholder="مثال: Linux أو الشبكات أو Python" autocomplete="off" maxlength="256"><p id="site-search-status" role="status" aria-live="polite">اكتب كلمة لبدء البحث.</p><ul id="site-search-results"></ul></dialog><button class="back-to-top" type="button" hidden aria-label="العودة إلى أعلى الصفحة">للأعلى</button>
 </body></html>

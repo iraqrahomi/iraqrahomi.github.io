@@ -8,13 +8,11 @@
   const dialog = document.getElementById('prompt-dialog');
   const editor = document.getElementById('prompt-editor');
   const copyStatus = document.getElementById('copy-status');
-  const fields = document.getElementById('prompt-fields');
   const changes = document.getElementById('prompt-changes');
   const buildStatus = document.getElementById('build-status');
   const copyCustom = document.getElementById('copy-custom');
   const editorLabel = document.getElementById('editor-label');
   let template = '';
-  let inputs = new Map();
   let active = '';
   let limit = 18;
   let opener;
@@ -26,62 +24,32 @@
   }
   function prepare(prompt) {
     template = prompt.text;
-    inputs = new Map();
-    fields.replaceChildren();
     changes.value = '';
     buildStatus.textContent = '';
     copyStatus.textContent = '';
     copyCustom.disabled = false;
     copyCustom.textContent = 'نسخ البرومبت';
-    editorLabel.textContent = '٣. معاينة القالب — أكمل التفاصيل ثم جهّز النسخة النهائية';
+    editorLabel.textContent = 'البرومبت الأصلي';
+    document.getElementById('prompt-result').open = false;
     document.getElementById('dialog-title').textContent = prompt.title;
     document.getElementById('dialog-category').textContent = prompt.categoryTitle;
     editor.value = template;
-    for (const match of template.matchAll(/\[([^\[\]\n]+)\]/g)) {
-      const key = match[1];
-      if (inputs.has(key)) continue;
-      const wrapper = element('div', 'prompt-field', '');
-      const label = element('label', '', key);
-      const input = element('textarea', 'field-input', '');
-      input.id = 'prompt-field-' + inputs.size;
-      input.rows = 2;
-      input.maxLength = 4000;
-      input.required = true;
-      input.dir = 'auto';
-      label.htmlFor = input.id;
-      wrapper.append(label, input);
-      fields.append(wrapper);
-      inputs.set(key, input);
-    }
-    if (!inputs.size) fields.append(element('p', '', 'هذا القالب جاهز؛ يمكنك إضافة تعديلاتك أدناه.'));
   }
   function markDirty() {
     copyCustom.disabled = true;
-    buildStatus.textContent = 'اضغط تجهيز البرومبت النهائي لتطبيق أحدث تعديلاتك.';
+    buildStatus.textContent = 'اضغط «جهّز البرومبت» لتطبيق تعديلك.';
     copyStatus.textContent = '';
   }
-  fields.addEventListener('input', event => {
-    event.target.removeAttribute('aria-invalid');
-    markDirty();
-  });
   changes.addEventListener('input', markDirty);
   document.getElementById('build-prompt').addEventListener('click', () => {
-    let firstMissing;
-    for (const input of inputs.values()) {
-      const missing = !input.value.trim();
-      input.setAttribute('aria-invalid', String(missing));
-      if (missing && !firstMissing) firstMissing = input;
-    }
-    if (firstMissing) {
-      buildStatus.textContent = 'أكمل الحقول المطلوبة لتجهيز برومبت دون فراغات.';
-      copyCustom.disabled = true;
-      firstMissing.focus();
+    if (!changes.value.trim()) {
+      buildStatus.textContent = 'اكتب طلبك أو التعديل الذي تريده أولًا.';
+      changes.focus();
       return;
     }
-    // A single replacement pass preserves brackets and dollar signs inside user values.
-    editor.value = template.replace(/\[([^\[\]\n]+)\]/g, (_, key) => inputs.get(key).value.trim());
-    if (changes.value.trim()) editor.value += '\n\nتعديلاتي ومتطلباتي الإضافية\n' + changes.value.trim();
-    editorLabel.textContent = '٣. البرومبت النهائي — يمكنك مراجعته وتعديله قبل النسخ';
+    editor.value = 'طلبي وتعديلاتي\n' + changes.value.trim() + '\n\nالقالب المرجعي\n' + template + '\n\nطبّق طلبي على القالب. استنتج تفاصيل الحقول بين الأقواس من طلبي فقط، ولا تخمّن معلومات لم أذكرها. إذا نقصت معلومة أساسية، اسألني عنها. قدّم النتيجة المطلوبة مباشرة.';
+    editorLabel.textContent = 'البرومبت جاهز — راجعه أو عدّله';
+    document.getElementById('prompt-result').open = true;
     copyCustom.disabled = false;
     copyCustom.textContent = 'نسخ البرومبت النهائي';
     buildStatus.textContent = 'تم تجهيز النسخة النهائية بتفاصيلك وتعديلاتك.';
@@ -94,6 +62,7 @@
       feedback.textContent = copyCustom.textContent.includes('النهائي') ? 'تم نسخ البرومبت النهائي. أصبح جاهزًا للاستخدام.' : 'تم نسخ البرومبت. خصّص الحقول قبل استخدامه.';
     } catch {
       editor.value = text;
+      document.getElementById('prompt-result').open = true;
       if (!dialog.open) dialog.showModal();
       editor.focus();
       editor.select();
