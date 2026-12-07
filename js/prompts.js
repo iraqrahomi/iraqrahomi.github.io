@@ -8,6 +8,13 @@
   const dialog = document.getElementById('prompt-dialog');
   const editor = document.getElementById('prompt-editor');
   const copyStatus = document.getElementById('copy-status');
+  const fields = document.getElementById('prompt-fields');
+  const changes = document.getElementById('prompt-changes');
+  const buildStatus = document.getElementById('build-status');
+  const copyCustom = document.getElementById('copy-custom');
+  const editorLabel = document.getElementById('editor-label');
+  let template = '';
+  let inputs = new Map();
   let active = '';
   let limit = 18;
   let opener;
@@ -17,10 +24,74 @@
     node.textContent = text;
     return node;
   }
+  function prepare(prompt) {
+    template = prompt.text;
+    inputs = new Map();
+    fields.replaceChildren();
+    changes.value = '';
+    buildStatus.textContent = '';
+    copyStatus.textContent = '';
+    copyCustom.disabled = false;
+    copyCustom.textContent = 'نسخ البرومبت';
+    editorLabel.textContent = '٣. معاينة القالب — أكمل التفاصيل ثم جهّز النسخة النهائية';
+    document.getElementById('dialog-title').textContent = prompt.title;
+    document.getElementById('dialog-category').textContent = prompt.categoryTitle;
+    editor.value = template;
+    for (const match of template.matchAll(/\[([^\[\]\n]+)\]/g)) {
+      const key = match[1];
+      if (inputs.has(key)) continue;
+      const wrapper = element('div', 'prompt-field', '');
+      const label = element('label', '', key);
+      const input = element('textarea', 'field-input', '');
+      input.id = 'prompt-field-' + inputs.size;
+      input.rows = 2;
+      input.maxLength = 4000;
+      input.required = true;
+      input.dir = 'auto';
+      label.htmlFor = input.id;
+      wrapper.append(label, input);
+      fields.append(wrapper);
+      inputs.set(key, input);
+    }
+    if (!inputs.size) fields.append(element('p', '', 'هذا القالب جاهز؛ يمكنك إضافة تعديلاتك أدناه.'));
+  }
+  function markDirty() {
+    copyCustom.disabled = true;
+    buildStatus.textContent = 'اضغط تجهيز البرومبت النهائي لتطبيق أحدث تعديلاتك.';
+    copyStatus.textContent = '';
+  }
+  fields.addEventListener('input', event => {
+    event.target.removeAttribute('aria-invalid');
+    markDirty();
+  });
+  changes.addEventListener('input', markDirty);
+  document.getElementById('build-prompt').addEventListener('click', () => {
+    let firstMissing;
+    for (const input of inputs.values()) {
+      const missing = !input.value.trim();
+      input.setAttribute('aria-invalid', String(missing));
+      if (missing && !firstMissing) firstMissing = input;
+    }
+    if (firstMissing) {
+      buildStatus.textContent = 'أكمل الحقول المطلوبة لتجهيز برومبت دون فراغات.';
+      copyCustom.disabled = true;
+      firstMissing.focus();
+      return;
+    }
+    // A single replacement pass preserves brackets and dollar signs inside user values.
+    editor.value = template.replace(/\[([^\[\]\n]+)\]/g, (_, key) => inputs.get(key).value.trim());
+    if (changes.value.trim()) editor.value += '\n\nتعديلاتي ومتطلباتي الإضافية\n' + changes.value.trim();
+    editorLabel.textContent = '٣. البرومبت النهائي — يمكنك مراجعته وتعديله قبل النسخ';
+    copyCustom.disabled = false;
+    copyCustom.textContent = 'نسخ البرومبت النهائي';
+    buildStatus.textContent = 'تم تجهيز النسخة النهائية بتفاصيلك وتعديلاتك.';
+    copyStatus.textContent = '';
+    editor.focus();
+  });
   async function copyText(text, feedback) {
     try {
       await navigator.clipboard.writeText(text);
-      feedback.textContent = 'تم نسخ البرومبت. خصّص الحقول قبل استخدامه.';
+      feedback.textContent = copyCustom.textContent.includes('النهائي') ? 'تم نسخ البرومبت النهائي. أصبح جاهزًا للاستخدام.' : 'تم نسخ البرومبت. خصّص الحقول قبل استخدامه.';
     } catch {
       editor.value = text;
       if (!dialog.open) dialog.showModal();
@@ -51,10 +122,7 @@
         preview.setAttribute('aria-label', 'معاينة وتخصيص ' + prompt.title);
         preview.addEventListener('click', () => {
           opener = preview;
-          document.getElementById('dialog-title').textContent = prompt.title;
-          document.getElementById('dialog-category').textContent = prompt.categoryTitle;
-          editor.value = prompt.text;
-          copyStatus.textContent = '';
+          prepare(prompt);
           dialog.showModal();
         });
         const copy = element('button', 'primary', 'نسخ البرومبت');
@@ -62,9 +130,7 @@
         copy.setAttribute('aria-label', 'نسخ ' + prompt.title);
         copy.addEventListener('click', () => {
           opener = copy;
-          document.getElementById('dialog-title').textContent = prompt.title;
-          document.getElementById('dialog-category').textContent = prompt.categoryTitle;
-          copyStatus.textContent = '';
+          prepare(prompt);
           copyText(prompt.text, status);
         });
         const actions = element('div', 'card-actions', '');

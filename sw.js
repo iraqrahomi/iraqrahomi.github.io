@@ -1,5 +1,5 @@
 // App-only offline support. PDF downloads and other GitHub Pages projects bypass this worker.
-const CACHE_NAME = 'cyberref-v11-audit';
+const CACHE_NAME = 'cyberref-v12-customizer';
 const CORE = ["/", "/index.html", "/404.html", "/offline.html", "/css/offline.css", "/css/utilities.css", "/css/style.css", "/css/identity.css", "/css/learning.css", "/css/prompts.css", "/js/security.js", "/js/site-ui.js", "/js/app.js", "/js/articles-loader.js", "/js/books.js", "/js/prompts.js", "/assets/icons/logo.svg", "/assets/icons/favicon.svg", "/manifest.json"];
 const OPTIONAL = ["/pages/about.html", "/pages/ai.html", "/pages/article-ad.html", "/pages/article-burp.html", "/pages/article-kali.html", "/pages/article-owasp.html", "/pages/article-sqli.html", "/pages/blog.html", "/pages/book-black-hat-python.html", "/pages/book-bug-bounty-rfi.html", "/pages/book-comptia-security-plus.html", "/pages/book-hacker-roadmap.html", "/pages/books.html", "/pages/claude-skills.html", "/pages/commands.html", "/pages/ctf.html", "/pages/deploy.html", "/pages/linux-book-review.html", "/pages/resources.html", "/pages/start.html", "/pages/tools.html", "/data/articles.json", "/data/books.json", "/data/database.json", "/data/prompts.json"];
 const appRequest = url => url.pathname === '/' || CORE.includes(url.pathname) || OPTIONAL.includes(url.pathname) || url.pathname.startsWith('/assets/');
