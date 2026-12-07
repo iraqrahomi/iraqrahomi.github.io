@@ -143,7 +143,9 @@
     });
     toc.append(summary,list); prose.prepend(toc);
   }
-  document.querySelectorAll('pre, .cmd-block, .list-row').forEach(pre => {
+  function enhanceCopyBlocks(root = document) {
+   root.querySelectorAll('pre, .cmd-block, .list-row').forEach(pre => {
+    if (pre.querySelector('.code-copy')) return;
     if (pre.tagName !== 'PRE' && !pre.querySelector('code')) return;
     const text = (pre.querySelector('code') || pre).textContent;
     const button = document.createElement('button');
@@ -154,7 +156,10 @@
       catch { button.textContent = 'حدّد النص وانسخه يدويًا'; }
       setTimeout(() => { button.textContent = 'نسخ الكود'; },2500);
     }); pre.append(button);
-  });
+   });
+  }
+  window.CyberArReading = Object.freeze({ enhance:enhanceCopyBlocks });
+  enhanceCopyBlocks();
   const top = document.querySelector('.back-to-top');
   const updateTop = () => { if (top) top.hidden = window.scrollY < 700; };
   window.addEventListener('scroll',updateTop,{ passive:true }); updateTop();

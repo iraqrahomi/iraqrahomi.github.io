@@ -43,6 +43,7 @@ async function renderTools() {
           </div>
         </article>
       `).join('');
+      window.CyberArReading?.enhance(grid);
       if (!grid.innerHTML) grid.innerHTML = '<p class="col-span-full text-center text-slate-600 py-12" role="status">لا توجد أدوات مطابقة. جرّب كلمة أخرى أو تصنيفًا مختلفًا.</p>';
     };
     const filters = [...document.querySelectorAll('#toolsTabs .filter-btn')];
@@ -176,6 +177,7 @@ async function renderCommands() {
         </div>
       </article>
     `).join('');
+    window.CyberArReading?.enhance(grid);
   } catch (err) {
     grid.innerHTML = '<p class="text-slate-600 col-span-full" role="status">تعذّر تحميل الأوامر. تحقق من الاتصال ثم أعد تحميل الصفحة.</p>';
   }
