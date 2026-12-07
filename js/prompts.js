@@ -60,7 +60,13 @@
         const copy = element('button', 'primary', 'نسخ البرومبت');
         copy.type = 'button';
         copy.setAttribute('aria-label', 'نسخ ' + prompt.title);
-        copy.addEventListener('click', () => { opener = copy; copyText(prompt.text, status); });
+        copy.addEventListener('click', () => {
+          opener = copy;
+          document.getElementById('dialog-title').textContent = prompt.title;
+          document.getElementById('dialog-category').textContent = prompt.categoryTitle;
+          copyStatus.textContent = '';
+          copyText(prompt.text, status);
+        });
         const actions = element('div', 'card-actions', '');
         actions.append(preview, copy);
         card.append(element('span', 'tag', prompt.categoryTitle),
