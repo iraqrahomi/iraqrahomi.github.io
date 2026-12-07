@@ -7,11 +7,23 @@
 <link rel="canonical" href="https://iraqrahomi.github.io/pages/ai.html">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="../css/prompts.css"><script src="../js/prompts.js" defer></script>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/prompts.css"><script src="../js/prompts.js" defer></script>
+<link rel="stylesheet" href="/css/identity.css?v=20261207-identity">
+<script src="/js/site-ui.js?v=20261207-identity" defer></script>
+<meta name="theme-color" content="#0b2030">
 </head>
-<body>
-<header class="topbar"><a class="brand" href="../index.html" dir="ltr">Cyber<span>Ar</span></a><nav aria-label="التنقل الرئيسي"><a href="../index.html">الرئيسية</a><a href="books.html">المكتبة</a><a href="ai.html" aria-current="page">الذكاء الاصطناعي</a></nav></header>
-<main>
+<body class="cyber-site prompt-page">
+<a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
+<header class="site-header" data-menu-open="false">
+ <div class="site-header-inner">
+  <a class="site-brand" href="/" aria-label="CyberAr الرئيسية"><img src="/assets/icons/logo.svg" width="196" height="42" alt="CyberAr"></a>
+  <button class="site-search-toggle" type="button" aria-haspopup="dialog" aria-controls="site-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>ابحث في المنصة</span></button>
+  <button class="site-menu-toggle" type="button" aria-label="فتح قائمة التنقل" aria-controls="site-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="site-nav" id="site-navigation" aria-label="التنقل الرئيسي"><a href="/">الرئيسية</a><a href="/#paths">مسارات التعلّم</a><a href="/pages/books.html">المكتبة</a><a href="/pages/tools.html">الأدوات</a><a href="/pages/blog.html">المقالات</a><a href="/pages/ai.html" aria-current="page">الذكاء الاصطناعي</a><details class="site-more"><summary>استكشف المزيد</summary><div><a href="/pages/ctf.html">تحديات CTF</a><a href="/pages/commands.html">أوامر Linux</a><a href="/pages/resources.html">مصادر التعلّم</a><a href="/pages/deploy.html">دليل النشر</a><a href="/pages/about.html">عن المنصة</a></div></details></nav>
+ </div>
+</header>
+<noscript><style>@media(max-width:1100px){.site-nav{display:flex!important}.site-menu-toggle,.site-search-toggle{display:none!important}}</style></noscript>
+<main id="main-content" tabindex="-1">
 <section class="hero">
 <div><p class="eyebrow">CYBERAR / AI STUDIO</p><h1>فكرة واضحة.<br><span>برومبت يصنع الفرق.</span></h1><p class="intro">حوّل مهمتك إلى تعليمات دقيقة. اختر المجال، خصّص السياق، وانسخ برومبتك إلى أداة الذكاء الاصطناعي.</p><a class="primary" href="#workspace">استكشف البرومبتات ←</a><p class="hero-meta">400 برومبت <span>•</span> 8 مجالات <span>•</span> قابل للتخصيص</p></div>
 <aside class="anatomy" aria-label="مكونات البرومبت"><div class="window-bar"><span>داخل كل برومبت</span><span aria-hidden="true">● ● ●</span></div><ol><li><b>01</b><div><strong>دور متخصص</strong><small>خبرة تناسب مجال مهمتك</small></div></li><li><b>02</b><div><strong>سياق ومدخلات</strong><small>هدفك وجمهورك وقيودك</small></div></li><li><b>03</b><div><strong>نتيجة محددة</strong><small>شكل المخرج ومعايير الجودة</small></div></li></ol></aside>
@@ -24,5 +36,7 @@
 </section>
 </main>
 <dialog id="prompt-dialog"><div class="dialog-head"><span id="dialog-category"></span><button id="close-dialog" class="secondary" aria-label="إغلاق معاينة البرومبت">إغلاق ×</button></div><h2 id="dialog-title"></h2><label for="prompt-editor">خصّص الحقول بين الأقواس بما يناسبك</label><textarea id="prompt-editor" dir="rtl"></textarea><div class="dialog-footer"><p id="copy-status" role="status" aria-live="polite"></p><button id="copy-custom" class="primary">نسخ البرومبت المخصص</button></div></dialog>
-<footer>CyberAr · أدوات تساعدك على صياغة مهمتك بوضوح</footer>
+<footer class="site-footer"><div class="site-footer-inner"><div><a href="/" class="footer-brand" dir="ltr">Cyber<span>Ar</span></a><p>معرفة واضحة. تعلّم عملي.<br>مرجع عربي للشبكات والأمن السيبراني.</p></div><nav aria-label="روابط التعلّم"><strong>تعلّم واستكشف</strong><a href="/pages/start.html">ابدأ من الأساسيات</a><a href="/pages/books.html">الكتب والملخصات</a><a href="/pages/ctf.html">التحديات العملية</a></nav><nav aria-label="روابط المنصة"><strong>حول CyberAr</strong><a href="/pages/about.html">عن المنصة ومؤسسها</a><a href="https://t.me/endiraq" target="_blank" rel="noopener">مجتمع Telegram</a><a href="mailto:cyberhares.alanbar@proton.me">تواصل بالبريد</a></nav></div><div class="site-footer-bottom"><span>CyberAr · رحومي البراهيم</span><span>تعلّم بمسؤولية، وطبّق بإذن.</span><a href="/feed.xml">RSS</a></div></footer>
+<dialog id="site-search" aria-labelledby="site-search-title"><div class="search-dialog-head"><h2 id="site-search-title">ابحث في CyberAr</h2><button type="button" class="site-search-close" aria-label="إغلاق البحث">إغلاق</button></div><label for="site-query">مقالات وكتب وأدوات في مكان واحد</label><input id="site-query" type="search" placeholder="مثال: Linux أو الشبكات أو Python" autocomplete="off"><p id="site-search-status" role="status" aria-live="polite">اكتب كلمة لبدء البحث.</p><ul id="site-search-results"></ul></dialog><button class="back-to-top" type="button" hidden aria-label="العودة إلى أعلى الصفحة">للأعلى</button>
 </body></html>
+

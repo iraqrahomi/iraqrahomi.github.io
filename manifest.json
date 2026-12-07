@@ -7,7 +7,7 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#0ea5e9",
+  "theme_color": "#0b2030",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
@@ -24,10 +24,44 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["education", "books", "productivity"],
+  "categories": [
+    "education",
+    "books",
+    "productivity"
+  ],
   "shortcuts": [
-    {"name": "مسارات التعلم", "short_name": "المسارات", "url": "/#paths", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "الأدوات", "short_name": "الأدوات", "url": "/pages/tools.html", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "المكتبة", "short_name": "المكتبة", "url": "/pages/books.html", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]}
+    {
+      "name": "مسارات التعلم",
+      "short_name": "المسارات",
+      "url": "/#paths",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "الأدوات",
+      "short_name": "الأدوات",
+      "url": "/pages/tools.html",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "المكتبة",
+      "short_name": "المكتبة",
+      "url": "/pages/books.html",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

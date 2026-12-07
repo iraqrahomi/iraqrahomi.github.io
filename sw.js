@@ -1,9 +1,11 @@
 // Service Worker for مرجع الأمن السيبراني
-const CACHE_NAME = 'cyberref-v7';
+const CACHE_NAME = 'cyberref-v8-identity';
 const PRECACHE = [
   '/',
   '/index.html',
   '/css/style.css',
+  '/css/identity.css',
+  '/js/site-ui.js',
   '/css/learning.css',
   '/js/app.js',
   '/js/articles-loader.js',
@@ -59,3 +61,4 @@ self.addEventListener('fetch', (event) => {
     })()
   );
 });
+

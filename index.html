@@ -119,48 +119,25 @@
   <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/identity.css?v=20261207-identity">
+<script src="/js/site-ui.js?v=20261207-identity" defer></script>
+<meta name="theme-color" content="#0b2030">
 </head>
 
-<body class="cyber-home bg-white text-slate-900 overflow-x-hidden">
-  <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
+<body class="cyber-site cyber-home bg-white text-slate-900 overflow-x-hidden">
+  
 
   <!-- Navigation -->
-  <nav aria-label="التنقل الرئيسي" class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3">
-        <img src="assets/icons/logo.svg" alt="CyberAr Logo" class="h-10" loading="eager">
-      </a>
-      <div class="hidden lg:flex items-center gap-5">
-        <a href="#home" class="nav-link active">الرئيسية</a>
-        <a href="#paths" class="nav-link">مسارات التعلم</a>
-        <a href="pages/tools.html" class="nav-link">الأدوات</a>
-        <a href="pages/ctf.html" class="nav-link">التحديات</a>
-        <a href="pages/resources.html" class="nav-link">الموارد</a>
-        <a href="pages/books.html" class="nav-link">المكتبة</a>
-        <a href="pages/ai.html" class="nav-link">الذكاء الاصطناعي</a>
-        <a href="pages/blog.html" class="nav-link">المقالات</a>
-        <a href="pages/deploy.html" class="nav-link">النشر</a>
-        <a href="pages/about.html" class="nav-link">عنّي</a>
-      </div>
-      <button class="lg:hidden text-2xl text-slate-700" onclick="toggleMobileMenu()" aria-label="القائمة" aria-controls="mobileMenu" aria-expanded="false" data-home-menu>
-        <i class="fa-solid fa-bars"></i>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div id="mobileMenu" class="fixed inset-0 z-40 hidden flex-col items-center gap-4">
-    <a href="#home" class="text-2xl font-bold" onclick="toggleMobileMenu()">الرئيسية</a>
-    <a href="#paths" class="text-2xl font-bold" onclick="toggleMobileMenu()">مسارات التعلم</a>
-    <a href="pages/tools.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">الأدوات</a>
-    <a href="pages/ctf.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">التحديات</a>
-    <a href="pages/resources.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">الموارد</a>
-    <a href="pages/books.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">المكتبة</a>
-    <a href="pages/ai.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">الذكاء الاصطناعي</a>
-    <a href="pages/blog.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">المقالات</a>
-    <a href="pages/deploy.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">النشر</a>
-    <a href="pages/about.html" class="text-2xl font-bold" onclick="toggleMobileMenu()">عنّي</a>
-  </div>
+  <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
+<header class="site-header" data-menu-open="false">
+ <div class="site-header-inner">
+  <a class="site-brand" href="/" aria-label="CyberAr الرئيسية"><img src="/assets/icons/logo.svg" width="196" height="42" alt="CyberAr"></a>
+  <button class="site-search-toggle" type="button" aria-haspopup="dialog" aria-controls="site-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>ابحث في المنصة</span></button>
+  <button class="site-menu-toggle" type="button" aria-label="فتح قائمة التنقل" aria-controls="site-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="site-nav" id="site-navigation" aria-label="التنقل الرئيسي"><a href="/" aria-current="page">الرئيسية</a><a href="/#paths">مسارات التعلّم</a><a href="/pages/books.html">المكتبة</a><a href="/pages/tools.html">الأدوات</a><a href="/pages/blog.html">المقالات</a><a href="/pages/ai.html">الذكاء الاصطناعي</a><details class="site-more"><summary>استكشف المزيد</summary><div><a href="/pages/ctf.html">تحديات CTF</a><a href="/pages/commands.html">أوامر Linux</a><a href="/pages/resources.html">مصادر التعلّم</a><a href="/pages/deploy.html">دليل النشر</a><a href="/pages/about.html">عن المنصة</a></div></details></nav>
+ </div>
+</header>
+<noscript><style>@media(max-width:1100px){.site-nav{display:flex!important}.site-menu-toggle,.site-search-toggle{display:none!important}}</style></noscript>
 
   <main id="main-content" tabindex="-1">
     <section id="home" class="cyber-hero" aria-labelledby="home-title">
@@ -170,17 +147,17 @@
           <h1 id="home-title">تعلّم الأمن السيبراني <span>خطوة بخطوة.</span></h1>
           <p class="cyber-intro">ابدأ بأساسيات الشبكات ولينكس وأمن الويب، ثم ارجع إلى الأدوات والكتب والمقالات عندما تحتاج إلى التعمّق.</p>
           <div class="cyber-actions">
-            <a href="pages/start.html" class="btn-primary">ابدأ مسار المبتدئ <span aria-hidden="true">←</span></a>
+            <a href="pages/start.html" class="btn-primary">ابدأ مسار المبتدئ</a>
             <a href="#paths" class="btn-secondary">استكشف المسارات</a>
           </div>
         </div>
         <div class="cyber-console">
-          <div class="cyber-console-head"><span>مداخل التعلّم</span><bdi>CyberAr</bdi></div>
+          <div class="cyber-console-head"><span>اختر نقطة البداية</span><bdi>CyberAr</bdi></div>
           <div class="cyber-radar" aria-hidden="true"><span></span><span></span><span></span></div>
           <ul class="cyber-console-links">
-            <li><a href="pages/books.html">مكتبة الكتب <span aria-hidden="true">↗</span></a></li>
-            <li><a href="pages/tools.html">دليل الأدوات <span aria-hidden="true">↗</span></a></li>
-            <li><a href="pages/blog.html">المقالات <span aria-hidden="true">↗</span></a></li>
+            <li><a href="pages/start.html">ابدأ بالأساسيات <span aria-hidden="true">＋</span></a></li><li><a href="pages/books.html">مكتبة الكتب</a></li>
+            <li><a href="pages/tools.html">دليل الأدوات</a></li>
+            <li><a href="pages/blog.html">المقالات</a></li>
           </ul>
         </div>
       </div>
@@ -212,7 +189,7 @@
           <a href="pages/start.html" class="block text-center px-6 py-3 bg-cyan-50 border border-cyan-200 rounded-xl font-bold text-cyan-600 hover:bg-cyan-100 transition">ابدأ مسار المبتدئ</a>
         </article>
 
-        <article class="glass-card p-8 relative border-blue-300">
+        <article class="glass-card p-8">
           <div class="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center mb-6">
             <i class="fa-solid fa-bullseye text-2xl text-blue-600"></i>
           </div>
@@ -382,68 +359,11 @@
 
   <!-- Footer -->
 
-  <footer class="py-12 px-6 bg-slate-50 border-t border-slate-200">
-    <div class="max-w-6xl mx-auto">
-      <div class="grid md:grid-cols-4 gap-8 mb-8">
-        <div>
-          <img src="assets/icons/logo.svg" alt="CyberAr" class="h-10 mb-4">
-          <p class="text-sm text-slate-500">مرجعك الشامل لتعلم الأمن السيبراني باللغة العربية. من الصفر للاحتراف.</p>
-        </div>
-        <div>
-          <h4 class="font-bold mb-3 text-cyan-600">التعلم</h4>
-          <ul class="space-y-2 text-sm text-slate-600">
-            <li><a href="#paths" class="hover:text-cyan-600">المسارات</a></li>
-            <li><a href="pages/tools.html" class="hover:text-cyan-600">الأدوات</a></li>
-            <li><a href="pages/ctf.html" class="hover:text-cyan-600">التحديات</a></li>
-            <li><a href="pages/commands.html" class="hover:text-cyan-600">أوامر Linux</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-bold mb-3 text-blue-600">المصادر</h4>
-          <ul class="space-y-2 text-sm text-slate-600">
-            <li><a href="pages/books.html" class="hover:text-blue-600">مكتبة الكتب</a></li>
-            <li><a href="pages/resources.html" class="hover:text-blue-600">الكتب</a></li>
-            <li><a href="pages/resources.html#courses" class="hover:text-blue-600">الكورسات</a></li>
-            <li><a href="pages/resources.html#certifications" class="hover:text-blue-600">الشهادات</a></li>
-            <li><a href="pages/blog.html" class="hover:text-blue-600">المقالات</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-bold mb-3 text-sky-600">المزيد</h4>
-          <ul class="space-y-2 text-sm text-slate-600">
-            <li><a href="pages/about.html" class="hover:text-sky-600">عنّي</a></li>
-            <li><a href="#contact" class="hover:text-sky-600">تواصل</a></li>
-            <li><a href="sitemap.xml" class="hover:text-sky-600">Sitemap</a></li>
-            <li><a href="feed.xml" class="hover:text-sky-600">RSS</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-slate-200 pt-8 text-center">
-        <p class="text-slate-500 text-sm">
-          © 2025 CyberAr · رحومي البراهيم | صُنع بـ 💙 للمجتمع العربي
-        </p>
-        <p class="text-slate-400 text-xs mt-2 font-mono">تعلم Ethically • Practice Legally • Grow Constantly</p>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="site-footer-inner"><div><a href="/" class="footer-brand" dir="ltr">Cyber<span>Ar</span></a><p>معرفة واضحة. تعلّم عملي.<br>مرجع عربي للشبكات والأمن السيبراني.</p></div><nav aria-label="روابط التعلّم"><strong>تعلّم واستكشف</strong><a href="/pages/start.html">ابدأ من الأساسيات</a><a href="/pages/books.html">الكتب والملخصات</a><a href="/pages/ctf.html">التحديات العملية</a></nav><nav aria-label="روابط المنصة"><strong>حول CyberAr</strong><a href="/pages/about.html">عن المنصة ومؤسسها</a><a href="https://t.me/endiraq" target="_blank" rel="noopener">مجتمع Telegram</a><a href="mailto:cyberhares.alanbar@proton.me">تواصل بالبريد</a></nav></div><div class="site-footer-bottom"><span>CyberAr · رحومي البراهيم</span><span>تعلّم بمسؤولية، وطبّق بإذن.</span><a href="/feed.xml">RSS</a></div></footer>
 
   <script src="js/app.js"></script>
-  <script>
-    const homeMenu = document.getElementById('mobileMenu');
-    const mobileToggle = document.querySelector('[data-home-menu]');
-
-    new MutationObserver(() => {
-      mobileToggle.setAttribute('aria-expanded', String(!homeMenu.classList.contains('hidden')));
-      if (!homeMenu.classList.contains('hidden')) homeMenu.querySelector('a').focus();
-    }).observe(homeMenu, { attributes: true, attributeFilter: ['class'] });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !homeMenu.classList.contains('hidden')) {
-        toggleMobileMenu();
-        mobileToggle.focus();
-      }
-    });
-  </script>
+  
   <script src="js/articles-loader.js"></script>
+<dialog id="site-search" aria-labelledby="site-search-title"><div class="search-dialog-head"><h2 id="site-search-title">ابحث في CyberAr</h2><button type="button" class="site-search-close" aria-label="إغلاق البحث">إغلاق</button></div><label for="site-query">مقالات وكتب وأدوات في مكان واحد</label><input id="site-query" type="search" placeholder="مثال: Linux أو الشبكات أو Python" autocomplete="off"><p id="site-search-status" role="status" aria-live="polite">اكتب كلمة لبدء البحث.</p><ul id="site-search-results"></ul></dialog><button class="back-to-top" type="button" hidden aria-label="العودة إلى أعلى الصفحة">للأعلى</button>
 </body>
 </html>

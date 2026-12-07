@@ -41,6 +41,7 @@ async function renderTools() {
           </div>
         </article>
       `).join('');
+      if (!grid.innerHTML) grid.innerHTML = '<p class="col-span-full text-center text-slate-600 py-12" role="status">لا توجد أدوات مطابقة. جرّب كلمة أخرى أو تصنيفًا مختلفًا.</p>';
     };
     const filters = [...document.querySelectorAll('#toolsTabs .filter-btn')];
     const applyFilter = (button) => {
@@ -53,6 +54,9 @@ async function renderTools() {
     filters.forEach(button => button.addEventListener('click', () => applyFilter(button)));
     const requestedCategory = new URLSearchParams(location.search).get('category') || location.hash.slice(1);
     const initialFilter = filters.find(button => button.dataset.category === requestedCategory) || filters[0];
+    const initialSearch = new URLSearchParams(location.search).get('q') || '';
+    const searchInput = document.getElementById('toolsSearch');
+    if (searchInput) searchInput.value = initialSearch;
     if (initialFilter) applyFilter(initialFilter);
     else render('all', '');
     document.getElementById('toolsSearch')?.addEventListener('input', (e) => {

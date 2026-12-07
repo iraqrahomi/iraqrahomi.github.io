@@ -100,12 +100,14 @@
       }
     };
     render('all', '');
+    document.querySelectorAll('#categoryFilters .filter-btn').forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
 
     // Filters
     document.querySelectorAll('#categoryFilters .filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         render(btn.dataset.category, document.getElementById('bookSearch')?.value || '');
       });
     });
