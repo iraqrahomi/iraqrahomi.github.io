@@ -1,5 +1,5 @@
 // App-only offline support. PDF downloads and other GitHub Pages projects bypass this worker.
-const CACHE_NAME = 'cyberref-v10-audit';
+const CACHE_NAME = 'cyberref-v11-audit';
 const CORE = ["/", "/index.html", "/404.html", "/offline.html", "/css/offline.css", "/css/utilities.css", "/css/style.css", "/css/identity.css", "/css/learning.css", "/css/prompts.css", "/js/security.js", "/js/site-ui.js", "/js/app.js", "/js/articles-loader.js", "/js/books.js", "/js/prompts.js", "/assets/icons/logo.svg", "/assets/icons/favicon.svg", "/manifest.json"];
 const OPTIONAL = ["/pages/about.html", "/pages/ai.html", "/pages/article-ad.html", "/pages/article-burp.html", "/pages/article-kali.html", "/pages/article-owasp.html", "/pages/article-sqli.html", "/pages/blog.html", "/pages/book-black-hat-python.html", "/pages/book-bug-bounty-rfi.html", "/pages/book-comptia-security-plus.html", "/pages/book-hacker-roadmap.html", "/pages/books.html", "/pages/claude-skills.html", "/pages/commands.html", "/pages/ctf.html", "/pages/deploy.html", "/pages/linux-book-review.html", "/pages/resources.html", "/pages/start.html", "/pages/tools.html", "/data/articles.json", "/data/books.json", "/data/database.json", "/data/prompts.json"];
 const appRequest = url => url.pathname === '/' || CORE.includes(url.pathname) || OPTIONAL.includes(url.pathname) || url.pathname.startsWith('/assets/');
@@ -7,8 +7,8 @@ const cacheKey = url => url.origin + url.pathname;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(CORE);
-    await Promise.allSettled(OPTIONAL.map(path => cache.add(path)));
+    await cache.addAll(CORE.map(path => new Request(new URL(path,self.location.origin), { cache:'reload' })));
+    await Promise.allSettled(OPTIONAL.map(path => cache.add(new Request(new URL(path,self.location.origin), { cache:'reload' }))));
     await self.skipWaiting();
   })());
 });
@@ -22,7 +22,7 @@ self.addEventListener('activate', event => {
 async function network(request) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
-  try { return await fetch(request, { signal:controller.signal }); }
+  try { return await fetch(request, { signal:controller.signal, cache:'no-cache' }); }
   finally { clearTimeout(timer); }
 }
 self.addEventListener('fetch', event => {
@@ -34,7 +34,6 @@ self.addEventListener('fetch', event => {
     catch { return fetch(event.request); }
     const key = cacheKey(url);
     const cached = await cache.match(key);
-    if (cached && ['style','script','image','font'].includes(event.request.destination)) return cached;
     try {
       const response = await network(event.request);
       if (response.ok) {
