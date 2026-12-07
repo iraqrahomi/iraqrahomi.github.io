@@ -6,9 +6,7 @@
   if (!grid) return;
 
   try {
-    const res = await fetch('/data/articles.json');
-    if (!res.ok) throw new Error('Could not load articles');
-    const articles = await res.json();
+    const articles = CyberAr.templateData(await CyberAr.fetchJSON('/data/articles.json'));
 
     // Detect current page location to build correct relative URLs
     const inPagesFolder = window.location.pathname.includes('/pages/');
@@ -17,7 +15,8 @@
     const isHome = grid.id === 'latestArticles';
     const covers = { 'article-ad.html':'ad', 'book-black-hat-python.html':'bhp', 'article-burp.html':'burp', 'claude-skills.html':'claude', 'book-comptia-security-plus.html':'comptia', 'article-kali.html':'kali', 'linux-book-review.html':'linux', 'article-owasp.html':'owasp', 'book-bug-bounty-rfi.html':'rfi', 'book-hacker-roadmap.html':'roadmap', 'article-sqli.html':'sqli' };
     grid.innerHTML = (isHome ? articles.slice(0, 6) : articles).map(a => {
-      const url = a.url ? (urlPrefix + a.url.replace(/^pages\//, '')) : '#';
+      const candidate = a.url ? (urlPrefix + a.url.replace(/^pages\//, '')) : '#';
+      const url = CyberAr.safeURL(candidate);
       return `
       <article class="glass-card p-6 overflow-hidden hover:scale-105 transition" data-category="${a.category}" data-level="${a.level}">
         ${covers[(a.url || '').split('/').pop()] ? `<a href="${url}" tabindex="-1" aria-hidden="true"><img class="article-cover" src="/assets/articles/${covers[(a.url || '').split('/').pop()]}.svg" alt="" width="800" height="300" loading="lazy"></a>` : ''}

@@ -33,13 +33,11 @@
   dialog.addEventListener('close', () => { if (opener?.isConnected) opener.focus(); });
   document.getElementById('copy-custom').addEventListener('click', () => copyText(editor.value, copyStatus));
   try {
-    const response = await fetch('../data/prompts.json');
-    if (!response.ok) throw new Error('Could not load prompts');
-    const data = await response.json();
+    const data = await CyberAr.fetchJSON('../data/prompts.json');
     const prompts = data.categories.flatMap(category => category.prompts.map(prompt => ({
       ...prompt, categoryId: category.id, categoryTitle: category.title
     })));
-    const normalize = text => text.normalize('NFKD').replace(/[\u064b-\u065f\u0670]/g, '').toLowerCase();
+    const normalize = CyberAr.normalize;
     function render() {
       const query = normalize(search.value.trim());
       const matches = prompts.filter(prompt =>

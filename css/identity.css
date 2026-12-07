@@ -164,3 +164,9 @@ body.cyber-site { margin:0; background:#fff; color:var(--brand-ink); font:400 16
 @media(hover:none) { .cyber-site :is(.glass-card,.prompt-card):hover { transform:none; } }
 @media(prefers-reduced-motion:reduce) { *,html { scroll-behavior:auto!important; } }
 @media print { .site-header,.site-footer,.back-to-top,.code-copy,.article-toc { display:none!important; } .cyber-site pre { background:#fff!important; color:#000!important; border:1px solid #999; padding:1rem!important; white-space:pre-wrap; } }
+
+/* Copy controls also serve the Linux command directory without executing commands. */
+.code-copy-inline { position:static; margin-inline-start:auto; flex-shrink:0; color:var(--brand-teal-dark); background:var(--brand-soft); border-color:var(--brand-line); }
+.cmd-block .code-copy-inline { display:block; margin-top:.5rem; }
+
+.no-script-message{margin:1rem;padding:1rem;border:1px solid #cfdee6;border-radius:12px;background:#eaf6f5;color:#132e3d;text-align:center}

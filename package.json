@@ -1,0 +1,13 @@
+{
+  "name": "cyberar-site",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.cjs -i styles/utilities.css -o css/utilities.css --minify",
+    "test": "node tests/student-scenarios.cjs && node tests/offline-scenarios.cjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "jsdom": "26.1.0"
+  }
+}

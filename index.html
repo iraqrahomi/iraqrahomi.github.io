@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; frame-src 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/js/security.js?v=20261207-audit"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO Meta Tags -->
@@ -111,16 +114,16 @@
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/utilities.css?v=20261207-audit">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/css/identity.css?v=20261207-identity">
-<script src="/js/site-ui.js?v=20261207-identity" defer></script>
+<link rel="stylesheet" href="/css/identity.css?v=20261207-audit">
+<script src="/js/site-ui.js?v=20261207-audit" defer></script>
 <meta name="theme-color" content="#0b2030">
 </head>
 
@@ -131,13 +134,13 @@
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
 <header class="site-header" data-menu-open="false">
  <div class="site-header-inner">
-  <a class="site-brand" href="/" aria-label="CyberAr الرئيسية"><img src="/assets/icons/logo.svg?v=20261207-identity" width="196" height="42" alt="CyberAr"></a>
+  <a class="site-brand" href="/" aria-label="CyberAr الرئيسية"><img src="/assets/icons/logo.svg?v=20261207-audit" width="196" height="42" alt="CyberAr"></a>
   <button class="site-search-toggle" type="button" aria-label="ابحث في المنصة" aria-haspopup="dialog" aria-controls="site-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>ابحث في المنصة</span></button>
   <button class="site-menu-toggle" type="button" aria-label="فتح قائمة التنقل" aria-controls="site-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <nav class="site-nav" id="site-navigation" aria-label="التنقل الرئيسي"><a href="/" aria-current="page">الرئيسية</a><a href="/#paths">مسارات التعلّم</a><a href="/pages/books.html">المكتبة</a><a href="/pages/tools.html">الأدوات</a><a href="/pages/blog.html">المقالات</a><a href="/pages/ai.html">الذكاء الاصطناعي</a><details class="site-more"><summary>استكشف المزيد</summary><div><a href="/pages/ctf.html">تحديات CTF</a><a href="/pages/commands.html">أوامر Linux</a><a href="/pages/resources.html">مصادر التعلّم</a><a href="/pages/deploy.html">دليل النشر</a><a href="/pages/about.html">عن المنصة</a></div></details></nav>
  </div>
 </header>
-<noscript><style>@media(max-width:1100px){.site-nav{display:flex!important}.site-menu-toggle,.site-search-toggle{display:none!important}}</style></noscript>
+<noscript><style>.site-menu-toggle,.site-search-toggle{display:none!important}@media(max-width:1100px){.site-nav{display:flex!important}}</style></noscript>
 
   <main id="main-content" tabindex="-1">
     <section id="home" class="cyber-hero" aria-labelledby="home-title">
@@ -361,9 +364,9 @@
 
   <footer class="site-footer"><div class="site-footer-inner"><div><a href="/" class="footer-brand" dir="ltr">Cyber<span>Ar</span></a><p>معرفة واضحة. تعلّم عملي.<br>مرجع عربي للشبكات والأمن السيبراني.</p></div><nav aria-label="روابط التعلّم"><strong>تعلّم واستكشف</strong><a href="/pages/start.html">ابدأ من الأساسيات</a><a href="/pages/books.html">الكتب والملخصات</a><a href="/pages/ctf.html">التحديات العملية</a></nav><nav aria-label="روابط المنصة"><strong>حول CyberAr</strong><a href="/pages/about.html">عن المنصة ومؤسسها</a><a href="https://t.me/endiraq" target="_blank" rel="noopener">مجتمع Telegram</a><a href="mailto:cyberhares.alanbar@proton.me">تواصل بالبريد</a></nav></div><div class="site-footer-bottom"><span>CyberAr · رحومي البراهيم</span><span>تعلّم بمسؤولية، وطبّق بإذن.</span><a href="/feed.xml">RSS</a></div></footer>
 
-  <script src="js/app.js?v=20261207-identity"></script>
+  <script src="js/app.js?v=20261207-audit"></script>
   
-  <script src="js/articles-loader.js?v=20261207-identity"></script>
-<dialog id="site-search" aria-labelledby="site-search-title"><div class="search-dialog-head"><h2 id="site-search-title">ابحث في CyberAr</h2><button type="button" class="site-search-close" aria-label="إغلاق البحث">إغلاق</button></div><label for="site-query">مقالات وكتب وأدوات في مكان واحد</label><input id="site-query" type="search" placeholder="مثال: Linux أو الشبكات أو Python" autocomplete="off"><p id="site-search-status" role="status" aria-live="polite">اكتب كلمة لبدء البحث.</p><ul id="site-search-results"></ul></dialog><button class="back-to-top" type="button" hidden aria-label="العودة إلى أعلى الصفحة">للأعلى</button>
+  <script src="js/articles-loader.js?v=20261207-audit"></script>
+<dialog id="site-search" aria-labelledby="site-search-title"><div class="search-dialog-head"><h2 id="site-search-title">ابحث في CyberAr</h2><button type="button" class="site-search-close" aria-label="إغلاق البحث">إغلاق</button></div><label for="site-query">مقالات وكتب وأدوات في مكان واحد</label><input id="site-query" type="search" placeholder="مثال: Linux أو الشبكات أو Python" autocomplete="off" maxlength="256"><p id="site-search-status" role="status" aria-live="polite">اكتب كلمة لبدء البحث.</p><ul id="site-search-results"></ul></dialog><button class="back-to-top" type="button" hidden aria-label="العودة إلى أعلى الصفحة">للأعلى</button>
 </body>
 </html>

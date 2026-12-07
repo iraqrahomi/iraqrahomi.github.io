@@ -1,6 +1,9 @@
 /* Shared, dependency-free navigation, search and reading controls. */
 (() => {
   'use strict';
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.site-menu-toggle');
   const navigation = document.getElementById('site-navigation');
@@ -32,8 +35,7 @@
   });
   matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
 
-  const normalize = value => String(value).normalize('NFKD')
-    .replace(/[\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').toLowerCase();
+  const normalize = CyberAr.normalize;
   const sections = [
     ['مسار المبتدئ أساسيات الشبكات لينكس أمن الويب', '/pages/start.html', 'مسار تعلّم'],
     ['مكتبة الكتب والملخصات', '/pages/books.html', 'قسم'],
@@ -55,30 +57,42 @@
   let request = 0;
   let searchOpener;
   const localURL = path => {
-    const url = new URL(path, location.origin + '/');
+    const checked = CyberAr.safeURL(path, false, null);
+    if (!checked) return null;
+    const url = new URL(checked, location.origin + '/');
     return url.origin === location.origin ? url.pathname + url.search + url.hash : null;
   };
   async function loadIndex() {
     if (indexPromise) return indexPromise;
     indexPromise = (async () => {
-      const responses = await Promise.allSettled(['/data/articles.json', '/data/books.json', '/data/database.json'].map(async path => {
-        const response = await fetch(path);
-        if (!response.ok) throw new Error('Index unavailable');
-        return response.json();
-      }));
+      const responses = await Promise.allSettled(['/data/articles.json', '/data/books.json', '/data/database.json'].map(CyberAr.fetchJSON));
       const entries = [...sections];
-      const articles = responses[0].status === 'fulfilled' ? responses[0].value : [];
+      let invalid = false;
+      const articles = responses[0].status === 'fulfilled' && Array.isArray(responses[0].value) ? responses[0].value : [];
       articles.forEach(item => {
+        if (!item || typeof item.title !== 'string') { invalid = true; return; }
         const url = localURL(item.url || '/pages/blog.html');
-        if (url) entries.push({ title:item.title, url, kind:'مقال', keywords:item.title + ' ' + item.excerpt + ' ' + item.tags.join(' ') });
+        if (url) entries.push({ title:item.title, url, kind:'مقال', keywords:item.title + ' ' + (item.excerpt || '') + ' ' + (Array.isArray(item.tags) ? item.tags.join(' ') : '') });
+        else invalid = true;
       });
-      const books = responses[1].status === 'fulfilled' ? responses[1].value.books : [];
-      books.forEach(item => entries.push({ title:item.title, url:localURL(item.summaryUrl || '/pages/books.html') || '/pages/books.html', kind:item.summaryUrl ? 'كتاب وملخص' : 'كتاب', keywords:item.title + ' ' + (item.description || '') + ' ' + (item.tags || []).join(' ') }));
-      const tools = responses[2].status === 'fulfilled' ? responses[2].value.tools : {};
-      Object.entries(tools).forEach(([category, items]) => items.forEach(item => entries.push({ title:item.name, url:'/pages/tools.html?category=' + encodeURIComponent(category) + '&q=' + encodeURIComponent(item.name), kind:'أداة', keywords:item.name + ' ' + item.description })));
-      return { entries, partial:responses.some(response => response.status === 'rejected') };
+      const books = responses[1].status === 'fulfilled' && Array.isArray(responses[1].value?.books) ? responses[1].value.books : [];
+      books.forEach(item => {
+        if (!item || typeof item.title !== 'string') { invalid = true; return; }
+        entries.push({ title:item.title, url:localURL(item.summaryUrl || '/pages/books.html?q=' + encodeURIComponent(item.title)) || '/pages/books.html', kind:item.summaryUrl ? 'كتاب وملخص' : 'كتاب', keywords:item.title + ' ' + (item.description || '') + ' ' + (Array.isArray(item.tags) ? item.tags.join(' ') : '') });
+      });
+      const tools = responses[2].status === 'fulfilled' ? responses[2].value?.tools || {} : {};
+      Object.entries(tools).forEach(([category, items]) => {
+        if (!Array.isArray(items)) { invalid = true; return; }
+        items.forEach(item => {
+          if (!item || typeof item.name !== 'string') { invalid = true; return; }
+          entries.push({ title:item.name, url:'/pages/tools.html?category=' + encodeURIComponent(category) + '&q=' + encodeURIComponent(item.name), kind:'أداة', keywords:item.name + ' ' + (item.description || '') });
+        });
+      });
+      return { entries, partial:invalid || responses.some(response => response.status === 'rejected') };
     })();
-    return indexPromise;
+    const result = await indexPromise;
+    if (result.partial) indexPromise = undefined;
+    return result;
   }
   async function renderSearch() {
     const current = ++request;
@@ -86,7 +100,9 @@
     results.replaceChildren();
     if (!text) { status.textContent = 'اكتب كلمة للبحث في المقالات والكتب والأدوات.'; return; }
     status.textContent = 'جارٍ البحث…';
-    const index = await loadIndex();
+    let index;
+    try { index = await loadIndex(); }
+    catch { indexPromise = undefined; if (current === request) status.textContent = 'تعذّر البحث. تحقق من الاتصال وأعد المحاولة.'; return; }
     if (current !== request) return;
     const words = text.split(/\s+/);
     const matches = index.entries.filter(item => words.every(word => normalize(item.keywords).includes(word)))
@@ -106,6 +122,7 @@
   document.querySelector('.site-search-close')?.addEventListener('click', () => dialog.close());
   dialog?.addEventListener('close', () => { ++request; searchOpener?.focus(); });
   query?.addEventListener('input', renderSearch);
+  window.addEventListener('online', () => { indexPromise = undefined; if (dialog?.open) renderSearch(); });
 
   // Build the table of contents from real article headings.
   const prose = document.querySelector('.prose-content');
@@ -126,10 +143,11 @@
     });
     toc.append(summary,list); prose.prepend(toc);
   }
-  document.querySelectorAll('pre').forEach(pre => {
+  document.querySelectorAll('pre, .cmd-block, .list-row').forEach(pre => {
+    if (pre.tagName !== 'PRE' && !pre.querySelector('code')) return;
     const text = (pre.querySelector('code') || pre).textContent;
     const button = document.createElement('button');
-    button.type = 'button'; button.className = 'code-copy'; button.textContent = 'نسخ الكود';
+    button.type = 'button'; button.className = pre.tagName === 'PRE' ? 'code-copy' : 'code-copy code-copy-inline'; button.textContent = 'نسخ الكود';
     button.setAttribute('aria-label','نسخ المقطع البرمجي');
     button.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(text); button.textContent = 'تم النسخ'; }

@@ -14,17 +14,19 @@ async function renderTools() {
   const grid = document.getElementById('toolsGrid');
   if (!grid) return;
   try {
-    const db = await fetch('/data/database.json');
-    if (!db.ok) throw new Error('Could not load database');
-    const data = await db.json();
+    const rawData = await CyberAr.fetchJSON('/data/database.json');
+    const data = CyberAr.templateData(rawData);
     const all = [];
     for (const cat in data.tools) {
-      data.tools[cat].forEach(t => all.push({ ...t, _cat: cat }));
+      data.tools[cat].forEach((t,index) => {
+        const original = rawData.tools[cat]?.[index] || {};
+        all.push({ ...t, _cat:cat, _search:CyberAr.normalize(original.name + ' ' + original.description + ' ' + (original.tags || []).join(' ')) });
+      });
     }
     const render = (filter, search) => {
       grid.innerHTML = all.filter(t =>
         (filter === 'all' || t._cat === filter) &&
-        (!search || (t.name + ' ' + t.description + ' ' + (t.tags || []).join(' ')).toLowerCase().includes(search.toLowerCase()))
+        (!CyberAr.normalize(search) || t._search.includes(CyberAr.normalize(search)))
       ).map(t => `
         <article class="glass-card p-6" data-category="${t._cat}">
           <div class="flex items-start justify-between mb-3">
@@ -64,7 +66,7 @@ async function renderTools() {
       render(active, e.target.value);
     });
   } catch (err) {
-    grid.innerHTML = '<p class="text-slate-600 col-span-full text-center">تعذّر تحميل الأدوات.</p>';
+    grid.innerHTML = '<p class="text-slate-600 col-span-full text-center">تعذّر تحميل الأدوات. تحقق من الاتصال ثم أعد تحميل الصفحة.</p>';
   }
 }
 
@@ -73,9 +75,7 @@ async function renderCTF() {
   const grid = document.getElementById('ctfGrid');
   if (!grid) return;
   try {
-    const db = await fetch('/data/database.json');
-    if (!db.ok) throw new Error('Could not load database');
-    const data = await db.json();
+    const data = CyberAr.templateData(await CyberAr.fetchJSON('/data/database.json'));
     grid.innerHTML = data.ctf.map(c => `
       <a href="${c.url}" target="_blank" rel="noopener" class="glass-card p-6 block hover:scale-105 transition">
         <div class="w-12 h-12 mb-4 rounded-xl bg-blue-100 flex items-center justify-center">
@@ -96,10 +96,9 @@ async function renderCTF() {
 
 // === Resources page ===
 async function renderResources() {
+  if (!document.querySelector('#youtubeGrid, #coursesGrid, #certsGrid')) return;
   try {
-    const db = await fetch('/data/database.json');
-    if (!db.ok) throw new Error('Could not load database');
-    const data = await db.json();
+    const data = CyberAr.templateData(await CyberAr.fetchJSON('/data/database.json'));
     const yt = document.getElementById('youtubeGrid');
     if (yt) yt.innerHTML = data.resources.youtube.map(v => `
       <a href="${v.url}" target="_blank" rel="noopener" class="glass-card p-5 block hover:scale-105 transition">
@@ -148,7 +147,11 @@ async function renderResources() {
         </div>
       </article>
     `).join('');
-  } catch (err) { /* silent */ }
+  } catch (err) {
+    document.querySelectorAll('#youtubeGrid, #coursesGrid, #booksGrid, #certsGrid').forEach(grid => {
+      grid.innerHTML = '<p class="text-slate-600 col-span-full" role="status">تعذّر تحميل المصادر. تحقق من الاتصال ثم أعد تحميل الصفحة.</p>';
+    });
+  }
 }
 
 // === Commands page ===
@@ -156,9 +159,7 @@ async function renderCommands() {
   const grid = document.getElementById('commandsGrid');
   if (!grid) return;
   try {
-    const db = await fetch('/data/database.json');
-    if (!db.ok) throw new Error('Could not load database');
-    const data = await db.json();
+    const data = CyberAr.templateData(await CyberAr.fetchJSON('/data/database.json'));
     grid.innerHTML = data.commands.map(cat => `
       <article class="glass-card p-6">
         <h3 class="text-xl font-black mb-4 flex items-center gap-2 text-slate-900">
@@ -175,7 +176,9 @@ async function renderCommands() {
         </div>
       </article>
     `).join('');
-  } catch (err) { /* silent */ }
+  } catch (err) {
+    grid.innerHTML = '<p class="text-slate-600 col-span-full" role="status">تعذّر تحميل الأوامر. تحقق من الاتصال ثم أعد تحميل الصفحة.</p>';
+  }
 }
 
 // === Three.js background — Blue & White particles ===
@@ -212,13 +215,6 @@ function initBackground() {
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
   } catch (e) { /* silent */ }
-}
-
-// === Service Worker ===
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
-  });
 }
 
 // === Init ===

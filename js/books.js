@@ -5,9 +5,12 @@
   if (!grid) return;
 
   try {
-    const res = await fetch('../data/books.json');
-    if (!res.ok) throw new Error('Could not load books');
-    const data = await res.json();
+    const rawData = await CyberAr.fetchJSON('../data/books.json');
+    const data = CyberAr.templateData(rawData);
+    data.books.forEach((book, index) => {
+      const original = rawData.books[index];
+      book._search = CyberAr.normalize(original.title + ' ' + (original.description || '') + ' ' + (original.tags || []).join(' '));
+    });
 
     // Category icon/color lookup
     const catMap = {};
@@ -66,7 +69,7 @@
       grid.innerHTML = data.books.filter(b => {
         const matchCat = filter === 'all' || b.category === filter;
         const matchSearch = !search ||
-          (b.title + ' ' + (b.description || '') + ' ' + (b.tags || []).join(' ')).toLowerCase().includes(search.toLowerCase());
+          b._search.includes(CyberAr.normalize(search));
         return matchCat && matchSearch;
       }).map(b => {
         const cat = catMap[b.category] || { title: b.category, icon: 'fa-book', color: 'blue' };
@@ -99,7 +102,10 @@
         grid.innerHTML = '<p class="text-slate-500 col-span-full text-center py-12">لا توجد كتب مطابقة للبحث.</p>';
       }
     };
-    render('all', '');
+    const initialQuery = new URLSearchParams(location.search).get('q') || '';
+    const searchInput = document.getElementById('bookSearch');
+    if (searchInput) searchInput.value = initialQuery;
+    render('all', initialQuery);
     document.querySelectorAll('#categoryFilters .filter-btn').forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('active'))));
 
     // Filters
